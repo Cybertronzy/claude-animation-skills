@@ -35,6 +35,16 @@
 #     as the spoken Q2 prompt needs, then cuts - no closing narration, no
 #     extra goodbye seconds. Keep it this way; don't reintroduce a sign-off
 #     line without a specific reason to test it again.
+#   - (2026-11-27, second pass) Dropped the spoken Q2 VO too, per explicit
+#     user request to shrink the card further after seeing the first-pass
+#     result. Q2 is now ON-SCREEN TEXT ONLY, no narration at all - this
+#     removes the Q2 TTS's own duration dependency, so the card no longer
+#     needs to be timed against a spoken line and can hold a short, FIXED
+#     ~2.2s regardless of how long Q2's wording is. This shrinks total outro
+#     dwell time further, from the ~5-6s range (silent-card-sized-to-spoken-
+#     Q2) down to ~2.6s (card + 0.5s crossfade). The on-screen Follow badge
+#     and Q2/Comment text are unaffected - same pop-in, same legibility -
+#     only the spoken narration and the time budget it dictated are gone.
 set -euo pipefail
 
 IN="${1:?usage: add_intro_outro.sh <input.mp4> <output.mp4> <handle> [cta2] [q2]}"
@@ -62,25 +72,10 @@ echo "== building overlays (watermark, follow badge, open+close stings)"
 "$PYBIN" "$HERE/sting.py" open  "$WORK/sting_open.wav"
 "$PYBIN" "$HERE/sting.py" close "$WORK/sting_close.wav"
 
-TTS_PY="$PYBIN"
-[ -x "$HERE/../.venv/bin/python" ] && TTS_PY="$HERE/../.venv/bin/python"
-
-# Q2's spoken version: the same text, slashes read naturally ("Yes/No" ->
-# "Yes or No"), plus a fixed invite to comment - generated once here so
-# every reel's Q1/Q2 bank entry doesn't need its own comment-CTA wording.
-Q2_VO_DUR=0
-if [ -n "$Q2_RAW" ]; then
-  echo "== synthesizing the spoken Q2 comment prompt"
-  Q2_SPOKEN="$(printf '%s' "$Q2_RAW" | tr -d "\\\\:'" | sed 's#/# or #g')"
-  Q2_SPOKEN="${Q2_SPOKEN} Let us know in the comments!"
-  "$TTS_PY" "$HERE/tts_line.py" "$Q2_SPOKEN" "$WORK/q2_vo.wav"
-  Q2_VO_DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WORK/q2_vo.wav")"
-fi
-
-# No spoken sign-off line - see the 2026-11-27 header note. The card ends
-# right after the Q2 prompt (or immediately, with no Q2), not after an extra
-# goodbye line - that extra narrated tail was the exact "outro tell" pattern
-# the retention data flagged.
+# No spoken Q2 VO and no spoken sign-off line - see the 2026-11-27 header
+# notes (both passes). Q2 is on-screen text only now; the card holds a
+# short fixed duration (set below) rather than being timed against any
+# narration at all.
 
 # ---------- 1) persistent top-right watermark (logo glyph + handle) over the whole
 #              main clip, not just the opening hook - it pops in once, then stays.
@@ -103,18 +98,11 @@ ffmpeg -v error -y -i "$IN" -loop 1 -t "$DUR" -i "$WORK/bug.png" -i "$WORK/sting
 # ---------- 2) outro clip: freeze last frame, slow zoom, instant CTA ----------
 echo "== building the outro card"
 ffmpeg -v error -y -sseof -0.1 -i "$IN" -frames:v 1 "$WORK/last.png"
-# The card has to hold long enough for the spoken Q2 line (if any), with a
-# short lead-in and a short tail pad before the cut - no closing sign-off
-# tacked on after it anymore (see header note). LEAD_IN/TAIL below must
-# match the delay math in step 3. Kept as short as the card can be while
-# still fitting the Q2 VO, since outro dwell time is itself the thing being
-# minimized here, not just the sign-off's extra seconds.
-OUTRO_SEC="$(awk -v q="$Q2_VO_DUR" 'BEGIN{
-  lead=0.35; tail=0.35
-  need = lead + q + tail
-  out = (need>1.6) ? need : 1.6
-  printf "%.2f", out
-}')"
+# Fixed short card duration - no spoken Q2 VO to time against anymore (see
+# header note, second pass). 2.2s is enough for the badge's quick pop-in
+# (0.15s) and the Q2/Comment/Follow text's own pop-in (0.35s) to land and
+# still be readable for a beat before the card ends.
+OUTRO_SEC=2.2
 OUTRO_FRAMES="$(awk -v s="$OUTRO_SEC" -v f="$FPS" 'BEGIN{printf "%.0f", s*f}')"
 [ "$OUTRO_FRAMES" -gt 0 ] 2>/dev/null || OUTRO_FRAMES=78
 
@@ -263,31 +251,16 @@ XFD=0.5
 MAIN_DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WORK/main_with_bug.mp4")"
 OFFSET="$(awk -v d="$MAIN_DUR" -v x="$XFD" 'BEGIN{printf "%.3f", d-x}')"
 STING_MS="$(awk -v d="$MAIN_DUR" 'BEGIN{printf "%.0f", (d-0.08)*1000}')"
-# Q2 VO starts 0.35s after the true cut (same instant, in the outro card's
-# own clock, as the text popping in at t=0.35 there - OFFSET is 0.5s before
-# MAIN_DUR, so outro-local t=0.35 lands exactly at MAIN_DUR+0.35 here). No
-# sign-off follows it anymore (see header note) - the card ends right after.
-Q2_VO_MS="$(awk -v d="$MAIN_DUR" 'BEGIN{printf "%.0f", (d+0.35)*1000}')"
+# No Q2 VO to delay/mix anymore (see header note, second pass) - the close
+# sting is the only audio event in the outro card now.
 
-if [ -n "$Q2_RAW" ]; then
-  ffmpeg -v error -y -i "$WORK/main_with_bug.mp4" -i "$WORK/outro.mp4" -i "$WORK/sting_close.wav" -i "$WORK/q2_vo.wav" -filter_complex "
-    [0:v][1:v]xfade=transition=fade:duration=${XFD}:offset=${OFFSET}[v];
-    [0:a]apad=pad_dur=${OUTRO_SEC}[a0];
-    [2:a]adelay=${STING_MS}|${STING_MS}[sting];
-    [3:a]adelay=${Q2_VO_MS}|${Q2_VO_MS}[q2vo];
-    [a0][sting][q2vo]amix=inputs=3:duration=first:normalize=0,
-    alimiter=limit=0.9:attack=2:release=60[a]
-  " -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p \
-     -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT.part.mp4"
-else
-  ffmpeg -v error -y -i "$WORK/main_with_bug.mp4" -i "$WORK/outro.mp4" -i "$WORK/sting_close.wav" -filter_complex "
-    [0:v][1:v]xfade=transition=fade:duration=${XFD}:offset=${OFFSET}[v];
-    [0:a]apad=pad_dur=${OUTRO_SEC}[a0];
-    [2:a]adelay=${STING_MS}|${STING_MS}[sting];
-    [a0][sting]amix=inputs=2:duration=first:normalize=0,
-    alimiter=limit=0.9:attack=2:release=60[a]
-  " -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p \
-     -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT.part.mp4"
-fi
+ffmpeg -v error -y -i "$WORK/main_with_bug.mp4" -i "$WORK/outro.mp4" -i "$WORK/sting_close.wav" -filter_complex "
+  [0:v][1:v]xfade=transition=fade:duration=${XFD}:offset=${OFFSET}[v];
+  [0:a]apad=pad_dur=${OUTRO_SEC}[a0];
+  [2:a]adelay=${STING_MS}|${STING_MS}[sting];
+  [a0][sting]amix=inputs=2:duration=first:normalize=0,
+  alimiter=limit=0.9:attack=2:release=60[a]
+" -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p \
+   -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT.part.mp4"
 mv "$OUT.part.mp4" "$OUT"
 echo "done: $OUT"
