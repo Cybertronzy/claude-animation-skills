@@ -26,6 +26,15 @@
 #     open the comments still see what to answer - the platform pinned
 #     comment is still worth posting too, but the on-screen cue is what
 #     actually drives taps from people scrolling with sound off.
+#   - (2026-11-27) Dropped the spoken sign-off line entirely ("Follow
+#     HuhTronz for more! Let's meet again...") after YouTube Studio's own
+#     performance analysis flagged it as an "outro tell" - retention data
+#     showed viewers bailing hard in the final 10-15s specifically because
+#     they could sense the video winding down (a slowing narrator voice is
+#     one of the clearest such cues). The outro card now holds only as long
+#     as the spoken Q2 prompt needs, then cuts - no closing narration, no
+#     extra goodbye seconds. Keep it this way; don't reintroduce a sign-off
+#     line without a specific reason to test it again.
 set -euo pipefail
 
 IN="${1:?usage: add_intro_outro.sh <input.mp4> <output.mp4> <handle> [cta2] [q2]}"
@@ -68,12 +77,10 @@ if [ -n "$Q2_RAW" ]; then
   Q2_VO_DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WORK/q2_vo.wav")"
 fi
 
-# Sign-off line, always spoken at the very end of the card, after Q2 (when
-# there is one) - the last thing anyone hears before the video ends.
-echo "== synthesizing the closing sign-off"
-SIGNOFF="Follow HuhTronz for more! Let's meet again in our next video. Have a great time!"
-"$TTS_PY" "$HERE/tts_line.py" "$SIGNOFF" "$WORK/signoff_vo.wav"
-SIGNOFF_DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WORK/signoff_vo.wav")"
+# No spoken sign-off line - see the 2026-11-27 header note. The card ends
+# right after the Q2 prompt (or immediately, with no Q2), not after an extra
+# goodbye line - that extra narrated tail was the exact "outro tell" pattern
+# the retention data flagged.
 
 # ---------- 1) persistent top-right watermark (logo glyph + handle) over the whole
 #              main clip, not just the opening hook - it pops in once, then stays.
@@ -96,14 +103,16 @@ ffmpeg -v error -y -i "$IN" -loop 1 -t "$DUR" -i "$WORK/bug.png" -i "$WORK/sting
 # ---------- 2) outro clip: freeze last frame, slow zoom, instant CTA ----------
 echo "== building the outro card"
 ffmpeg -v error -y -sseof -0.1 -i "$IN" -frames:v 1 "$WORK/last.png"
-# The card has to hold long enough for the spoken Q2 line (if any) plus
-# the closing sign-off that always plays after it, with a beat before
-# each and a tail pad before the cut - otherwise it's business as usual,
-# 2.6s. LEAD_IN/GAP/TAIL below must match the delay math in step 3.
-OUTRO_SEC="$(awk -v q="$Q2_VO_DUR" -v s="$SIGNOFF_DUR" 'BEGIN{
-  lead=0.5; gap=(q>0)?0.4:0; tail=0.6
-  need = lead + q + gap + s + tail
-  out = (need>2.6) ? need : 2.6
+# The card has to hold long enough for the spoken Q2 line (if any), with a
+# short lead-in and a short tail pad before the cut - no closing sign-off
+# tacked on after it anymore (see header note). LEAD_IN/TAIL below must
+# match the delay math in step 3. Kept as short as the card can be while
+# still fitting the Q2 VO, since outro dwell time is itself the thing being
+# minimized here, not just the sign-off's extra seconds.
+OUTRO_SEC="$(awk -v q="$Q2_VO_DUR" 'BEGIN{
+  lead=0.35; tail=0.35
+  need = lead + q + tail
+  out = (need>1.6) ? need : 1.6
   printf "%.2f", out
 }')"
 OUTRO_FRAMES="$(awk -v s="$OUTRO_SEC" -v f="$FPS" 'BEGIN{printf "%.0f", s*f}')"
@@ -197,7 +206,7 @@ for l in lines:
   # Text pops in right as the narrator starts asking it (1s into the card,
   # same instant as the Q2 VO's adelay below), not sitting there the whole
   # time competing with the FOLLOW badge for attention.
-  Q2_ALPHA="alpha='if(lt(t,1.0),0,1)'"
+  Q2_ALPHA="alpha='if(lt(t,0.35),0,1)'"
   Q2_Y0="H*0.70"
   Q2_Y1="(H*0.70+${Q2_FONTSIZE}*1.25)"
   Q2_Y2="(H*0.70+${Q2_FONTSIZE}*2.50)"
@@ -254,34 +263,28 @@ XFD=0.5
 MAIN_DUR="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WORK/main_with_bug.mp4")"
 OFFSET="$(awk -v d="$MAIN_DUR" -v x="$XFD" 'BEGIN{printf "%.3f", d-x}')"
 STING_MS="$(awk -v d="$MAIN_DUR" 'BEGIN{printf "%.0f", (d-0.08)*1000}')"
-# Q2 VO starts 0.5s after the true cut (same instant, in the outro card's
-# own clock, as the text popping in at t=1.0 there - OFFSET is 0.5s before
-# MAIN_DUR, so outro-local t=1.0 lands exactly at MAIN_DUR+0.5 here). The
-# sign-off follows it (or, with no Q2, starts at that same lead-in point).
-Q2_VO_MS="$(awk -v d="$MAIN_DUR" 'BEGIN{printf "%.0f", (d+0.5)*1000}')"
-SIGNOFF_MS="$(awk -v d="$MAIN_DUR" -v q="$Q2_VO_DUR" 'BEGIN{
-  gap=(q>0)?0.4:0
-  printf "%.0f", (d+0.5+q+gap)*1000
-}')"
+# Q2 VO starts 0.35s after the true cut (same instant, in the outro card's
+# own clock, as the text popping in at t=0.35 there - OFFSET is 0.5s before
+# MAIN_DUR, so outro-local t=0.35 lands exactly at MAIN_DUR+0.35 here). No
+# sign-off follows it anymore (see header note) - the card ends right after.
+Q2_VO_MS="$(awk -v d="$MAIN_DUR" 'BEGIN{printf "%.0f", (d+0.35)*1000}')"
 
 if [ -n "$Q2_RAW" ]; then
-  ffmpeg -v error -y -i "$WORK/main_with_bug.mp4" -i "$WORK/outro.mp4" -i "$WORK/sting_close.wav" -i "$WORK/q2_vo.wav" -i "$WORK/signoff_vo.wav" -filter_complex "
+  ffmpeg -v error -y -i "$WORK/main_with_bug.mp4" -i "$WORK/outro.mp4" -i "$WORK/sting_close.wav" -i "$WORK/q2_vo.wav" -filter_complex "
     [0:v][1:v]xfade=transition=fade:duration=${XFD}:offset=${OFFSET}[v];
     [0:a]apad=pad_dur=${OUTRO_SEC}[a0];
     [2:a]adelay=${STING_MS}|${STING_MS}[sting];
     [3:a]adelay=${Q2_VO_MS}|${Q2_VO_MS}[q2vo];
-    [4:a]adelay=${SIGNOFF_MS}|${SIGNOFF_MS}[signoff];
-    [a0][sting][q2vo][signoff]amix=inputs=4:duration=first:normalize=0,
+    [a0][sting][q2vo]amix=inputs=3:duration=first:normalize=0,
     alimiter=limit=0.9:attack=2:release=60[a]
   " -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p \
      -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT.part.mp4"
 else
-  ffmpeg -v error -y -i "$WORK/main_with_bug.mp4" -i "$WORK/outro.mp4" -i "$WORK/sting_close.wav" -i "$WORK/signoff_vo.wav" -filter_complex "
+  ffmpeg -v error -y -i "$WORK/main_with_bug.mp4" -i "$WORK/outro.mp4" -i "$WORK/sting_close.wav" -filter_complex "
     [0:v][1:v]xfade=transition=fade:duration=${XFD}:offset=${OFFSET}[v];
     [0:a]apad=pad_dur=${OUTRO_SEC}[a0];
     [2:a]adelay=${STING_MS}|${STING_MS}[sting];
-    [3:a]adelay=${SIGNOFF_MS}|${SIGNOFF_MS}[signoff];
-    [a0][sting][signoff]amix=inputs=3:duration=first:normalize=0,
+    [a0][sting]amix=inputs=2:duration=first:normalize=0,
     alimiter=limit=0.9:attack=2:release=60[a]
   " -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p \
      -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT.part.mp4"
