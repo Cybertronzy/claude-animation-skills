@@ -11,9 +11,23 @@ const backOut = t => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t -
 const elastic = t => t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (2 * Math.PI) / 3) + 1;
 const TAU = Math.PI * 2;
 
+// Lighten (pct>0) or darken (pct<0) a '#rrggbb' hex color by pct (0..1).
+// Used by the 2.5D shaded-character mode (chars.js drawStick, o.shaded3d) to
+// build volumetric gradients from a single base color without hand-picking
+// light/dark variants per palette entry.
+function shadeColor(hex, pct) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  const adj = c => Math.round(clamp(pct >= 0 ? lerp(c, 255, pct) : lerp(c, 0, -pct), 0, 255));
+  r = adj(r); g = adj(g); b = adj(b);
+  return `rgb(${r},${g},${b})`;
+}
+
 // ---------- 2.5D parallax convention (standing, added 2026-12-06) ----------
-// Characters stay flat 2D - never give drawStick itself depth. Only
-// backgrounds/sets use this: call applyCam(ctx, cam, depth) once per layer,
+// Characters stay flat 2D by default (the shaded-volume look is an explicit
+// per-video opt-in via drawStick's o.shaded3d - see chars.js - not a depth
+// change to the rig itself). Backgrounds/sets use this: call
+// applyCam(ctx, cam, depth) once per layer,
 // farthest first, with a LOWER depth for farther-feeling layers (depth<1 moves
 // less than the camera, depth=1 tracks it fully - this is the engine's
 // existing applyCam(ctx, cam, depth) parameter, now used deliberately as a

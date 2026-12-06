@@ -9,12 +9,27 @@ function limbPts(ox, oy, side, a1, a2, l1, l2) {
   const b = a1 + a2; const hx = ex + side * Math.sin(b) * l2, hy = ey + Math.cos(b) * l2;
   return [[ox, oy], [ex, ey], [hx, hy], b];
 }
+// 2.5D shaded-volume mode helper: a thin light-from-front-left highlight
+// stroke over an already-drawn limb line, to read as a rounded 3D cylinder
+// rather than a flat ink line. Cheap, used by drawStick when o.shaded3d.
+function limbHighlight(ctx, p) {
+  ctx.beginPath(); ctx.moveTo(p[0][0] - .012, p[0][1] - .012);
+  ctx.lineTo(p[1][0] - .012, p[1][1] - .012); ctx.lineTo(p[2][0] - .012, p[2][1] - .012);
+  ctx.lineWidth = .009; ctx.strokeStyle = 'rgba(255,255,255,.32)';
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+}
 function drawStick(ctx, o) {
   const s = o.s || 400, flip = o.flip || 1;
   const sil = o.sil; // silhouette colour or undefined
   const lw = .017, limbW = .028;
   const ink = sil || INK;
   const bounce = o.bob || 0;
+  // 2.5D shaded-volume mode (added 2026-12-06, experimental hybrid-photoreal
+  // trial - see the pipeline doc's Growth & distribution strategy section).
+  // o.shaded3d:true adds a directional-light gradient to torso/head and a
+  // highlight edge to limb strokes, without changing any pose/IK/face API -
+  // every existing POSE/face call works unchanged with this flag set.
+  const shaded3d = !!o.shaded3d;
   ctx.save();
   ctx.translate(o.x, o.y);
   if (o.alpha != null) ctx.globalAlpha = o.alpha;
@@ -35,6 +50,7 @@ function drawStick(ctx, o) {
     const p = limbPts(side * .055, hipY, side, a1, a2, .155, .155); legP[k] = p;
     ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
     ctx.lineWidth = limbW; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    if (shaded3d && !sil) limbHighlight(ctx, p);
     ellipse(ctx, p[2][0] + side * .022, p[2][1] + .004, .042, .022, 0); ctx.fillStyle = ink; ctx.fill();
   }
   // torso (bean)
@@ -43,7 +59,13 @@ function drawStick(ctx, o) {
   const cols = o.cols || PAL.red;
   if (sil) { torso(); ctx.fillStyle = sil; ctx.fill(); }
   else {
-    torso(); ctx.fillStyle = cols[0]; ctx.fill();
+    torso();
+    if (shaded3d) {
+      const g = ctx.createLinearGradient(-tw / 2, tTop, tw / 2, tBot);
+      g.addColorStop(0, shadeColor(cols[0], .3)); g.addColorStop(.55, cols[0]); g.addColorStop(1, shadeColor(cols[0], -.3));
+      ctx.fillStyle = g;
+    } else ctx.fillStyle = cols[0];
+    ctx.fill();
     if (cols[1] !== cols[0]) {
       ctx.save(); torso(); ctx.clip(); ctx.fillStyle = cols[1];
       for (let i = 0; i < 6; i++) ctx.fillRect(-tw, tTop + .035 + i * .07, tw * 2, .035);
@@ -65,6 +87,7 @@ function drawStick(ctx, o) {
     if (o.propBehind) o.propBehind(ctx, k, p[2], p[3], side);
     ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
     ctx.lineWidth = limbW; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    if (shaded3d && !sil) limbHighlight(ctx, p);
     if (o.prop) o.prop(ctx, k, p[2], p[3], side);
     circle(ctx, p[2][0], p[2][1], .03); ctx.fillStyle = ink; ctx.fill();
   }
@@ -76,6 +99,13 @@ function drawStick(ctx, o) {
     circle(ctx, hx, hy, hr); ctx.fillStyle = HEAD; ctx.fill();
     ctx.save(); circle(ctx, hx, hy, hr); ctx.clip(); circle(ctx, hx - .05, hy - .045, hr * 1.02); ctx.fillStyle = 'rgba(0,0,0,0)';
     ctx.beginPath(); ctx.arc(hx, hy, hr + .01, 0, TAU); ctx.arc(hx - .045, hy - .04, hr * 1.0, 0, TAU, true); ctx.fillStyle = HEAD_SH; ctx.fill(); ctx.restore();
+    if (shaded3d) {
+      // directional rim-light, light-from-upper-left (matches limbHighlight's offset)
+      ctx.save(); circle(ctx, hx, hy, hr); ctx.clip();
+      ctx.beginPath(); ctx.arc(hx, hy, hr - .012, Math.PI * 1.05, Math.PI * 1.65);
+      ctx.lineWidth = .022; ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.restore();
+    }
     if (o.blush) { ellipse(ctx, hx - .1, hy + .06, .035, .02); ellipse(ctx, hx + .1, hy + .06, .035, .02); ctx.fillStyle = 'rgba(240,120,120,.35)'; ctx.fill(); }
   }
   // hat
