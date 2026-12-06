@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(../../skills/stick-figure/engine/template/web/fonts/Poppins-Bold.ttf)}
+body{margin:0;background:#fff}
+</style></head><body>
+<canvas id="c"></canvas>
+<script src="../../skills/stick-figure/engine/template/web/lib.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/chars.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/env.js"></script>
+<script>
+const canvas = document.getElementById('c');
+canvas.width = 1600; canvas.height = 2200;
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#faf7f0'; ctx.fillRect(0,0,1600,2200);
+
+function label(x,y,str,size=34){ text(ctx, str, x, y, size, '#221c22', null, 0, 'Poppins', 700, 'center'); }
+
+// ---- Title ----
+label(800, 60, 'HUHTRONZ CHARACTER BIBLE — 2.5D SHADED MODE', 40);
+label(800, 100, 'reference sheet, added 2026-12-06 (hybrid-trial)', 22);
+
+// ---- Row 1: HOST archetype ----
+label(300, 170, 'HOST (standard role)', 30);
+const HOST = { cols: ['#c97d2e','#c97d2e'], hat: 'none', shaded3d: true };
+const hostPoses = [
+  ['idle', {arms:POSE.idle.arms, legs:POSE.idle.legs}, {eyes:'normal', mouth:'smile'}],
+  ['grin / wide', {arms:POSE.idle.arms, legs:POSE.idle.legs}, {eyes:'wide', mouth:'grin'}],
+  ['pointOut', POSE.pointOut, {eyes:'normal', mouth:'smile'}],
+  ['leanIn', POSE.leanIn, {eyes:'squint', mouth:'smirk'}],
+];
+hostPoses.forEach(([name, pose, face], i) => {
+  const x = 230 + i*360;
+  ctx.save();
+  drawStick(ctx, Object.assign({}, HOST, pose, { x, y: 420, s: 260, face }));
+  ctx.restore();
+  label(x, 580, name, 24);
+});
+
+// ---- Row 2: FRIEND archetype ----
+label(300, 680, 'FRIEND (standard role)', 30);
+const FRIEND = { cols: ['#6d78c9','#6d78c9'], hat: 'none', shaded3d: true };
+const friendPoses = [
+  ['idle', {arms:POSE.idle.arms, legs:POSE.idle.legs}, {eyes:'normal', mouth:'flat'}],
+  ['shrug / half', POSE.shrug, {eyes:'half', mouth:'flat'}],
+  ['headScratch', POSE.headScratch, {eyes:'squint', mouth:'o'}],
+  ['recoil / x', POSE.recoil, {eyes:'x', mouth:'frown'}],
+];
+friendPoses.forEach(([name, pose, face], i) => {
+  const x = 230 + i*360;
+  drawStick(ctx, Object.assign({}, FRIEND, pose, { x, y: 930, s: 260, face }));
+  label(x, 1090, name, 24);
+});
+
+// ---- Row 3: face/eye vocabulary strip (HOST head only, big) ----
+label(300, 1190, 'FACE VOCABULARY (mouth x eyes samples)', 30);
+const faceSamples = [
+  ['smile/normal', {mouth:'smile', eyes:'normal'}],
+  ['grin/happy', {mouth:'grin', eyes:'happy'}],
+  ['teeth/wide', {mouth:'teeth', eyes:'wide'}],
+  ['frown/squint', {mouth:'frown', eyes:'squint'}],
+  ['smirk/smug', {mouth:'smirk', eyes:'smug'}],
+  ['o/spiral', {mouth:'o', eyes:'spiral'}],
+];
+faceSamples.forEach(([name, face], i) => {
+  const x = 190 + i*240;
+  drawStick(ctx, Object.assign({}, HOST, POSE.idle, { x, y: 1420, s: 220, face }));
+  label(x, 1540, name, 20);
+});
+
+// ---- Row 4: standing palette registry (solid pairs only, reused across videos) ----
+label(800, 1650, 'STANDING PALETTE REGISTRY (solid tuples only — pick from here before inventing a new one)', 26);
+const registry = [
+  ['ochre','#c97d2e'], ['periwinkle','#6d78c9'], ['turquoise','#3fb5a8'], ['marigold','#e8a83c'],
+  ['deepTeal','#2d6e6e'], ['coral','#e8745a'], ['silver','#b9c2c9'], ['amber','#e3a23c'],
+  ['sage','#8fae7a'], ['rose','#d98a9c'], ['sunny','#f2d04a'], ['denim','#4a6b9e'],
+];
+registry.forEach(([name, hex], i) => {
+  const col = i % 6, row = Math.floor(i/6);
+  const x = 260 + col*210, y = 1740 + row*160;
+  circle(ctx, x, y, 55); ctx.fillStyle = hex; ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle='#221c22'; ctx.stroke();
+  label(x, y+95, name, 22);
+});
+
+label(800, 2130, 'Characters stay flat 2D by default; shaded3d:true is the hybrid-trial opt-in used above.', 22);
+label(800, 2165, 'Gesture presets (shrug/headScratch/pointOut/recoil/leanIn) are in chars.js POSE — pair with a matching face, not alone.', 20);
+
+window.READY = true;
+</script>
+</body></html>
