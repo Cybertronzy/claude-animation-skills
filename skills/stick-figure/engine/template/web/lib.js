@@ -34,6 +34,42 @@ function shadeColor(hex, pct) {
 // layering tool rather than avoided). Suggested bands - pick values per set,
 // these are starting points, not hardcoded requirements:
 const PARALLAX = { far: 0.3, mid: 0.6, near: 0.85, fg: 1 };
+// ---------- photoreal background compositing (experimental hybrid trial, added 2026-12-06) ----------
+// Loads an image asset (place under web/img/) for use as a full-bleed
+// Ken-Burns background plate behind the (flat or shaded3d) character rig.
+// A reel's shots.js sets window.ASSETS_READY to a promise that resolves once
+// every plate it needs is loaded (see the default no-op below) - render.js
+// awaits this once before rendering any frame, so a reel with no photo
+// plates needs no changes at all.
+function loadImage(src) {
+  return new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src; });
+}
+window.ASSETS_READY = window.ASSETS_READY || Promise.resolve();
+// Draws a loaded photoreal plate as a full-bleed background with a slow
+// Ken-Burns zoom/pan (driven by global time t, NOT shot-local lt, so a plate
+// reused across several shots drifts continuously instead of resetting) and
+// a simple camera-parallax offset so it reads as sitting behind the
+// depth=1 character/prop layer rather than pasted flat onto the frame.
+// img: an HTMLImageElement from loadImage(). cam: the shot's own camera
+// object (reuse the same cam passed to applyCam elsewhere in the shot).
+// opts.depth (0..1, default .35): LOWER = feels farther away, moves less
+// against the camera - keep well under 1 so it doesn't fight the
+// depth=1 foreground's own motion.
+function drawPhotoBG(ctx, img, t, cam, opts = {}) {
+  const { dur = 34, zoomFrom = 1.08, zoomTo = 1.2, pan = [0, 0], depth = 0.35 } = opts;
+  const p = clamp(t / dur);
+  const scale = lerp(zoomFrom, zoomTo, p);
+  const cw = img.naturalWidth, ch = img.naturalHeight;
+  const coverScale = Math.max(W / cw, H / ch) * scale;
+  const dw = cw * coverScale, dh = ch * coverScale;
+  const parX = (cam.x - 540) * (1 - depth), parY = (cam.y - 960) * (1 - depth);
+  const dx = (W - dw) / 2 - lerp(0, pan[0], p) - parX;
+  const dy = (H - dh) / 2 - lerp(0, pan[1], p) - parY;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+}
+
 // Compute a world point's actual screen position for a GIVEN parallax depth -
 // use this to verify any far/mid/near-layer element's placement instead of
 // eyeballing world coordinates, the same way depth=1 elements are already

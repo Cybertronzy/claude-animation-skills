@@ -11,6 +11,10 @@ const fs = require('fs');
   page.on('pageerror', e => console.log('[err]', e.message));
   await page.goto('file://' + process.cwd() + '/web/index.html');
   await page.evaluate(async () => { await document.fonts.load('700 40px Poppins'); await document.fonts.load('700 40px Lora'); await document.fonts.load('600 40px Lora'); });
+  // Wait for any photoreal background plates a reel's shots.js registered via
+  // window.ASSETS_READY (see lib.js's drawPhotoBG convention). Resolves
+  // instantly for a reel that doesn't use it, so this is a no-op otherwise.
+  await page.evaluate(() => window.ASSETS_READY || Promise.resolve());
   const total = await page.evaluate(() => window.TOTAL_FRAMES);
   if (mode === 'stills') {
     const times = process.argv[3].split(',').map(Number);
