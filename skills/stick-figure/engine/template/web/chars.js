@@ -201,6 +201,15 @@ const POSE = {
   idle: { arms: { L: [.3, -.1], R: [.3, -.1] }, legs: { L: [.1, -.04], R: [.1, -.04] } },
   handsUp: { arms: { L: [2.5, .3], R: [2.5, .3] }, legs: { L: [.2, -.1], R: [.2, -.1] } },
   hips: { arms: { L: [.9, -2.2], R: [.9, -2.2] }, legs: { L: [.14, -.04], R: [.14, -.04] } },
+  // Reaction/gesture presets (added 2026-12-06, standing requirement for more
+  // varied body language - see the Growth & distribution strategy pipeline
+  // note). Pair these with a matching face.mouth/face.eyes and headTilt, not
+  // body language alone - e.g. shrug + mouth:'flat' + eyes:'half'.
+  shrug: { arms: { L: [1.8, -1.9], R: [1.8, 1.9] }, legs: { L: [.14, -.05], R: [.14, -.05] } },
+  headScratch: { arms: { L: [.3, -.1], R: { ik: [.12, -.7], bend: 1 } }, legs: { L: [.1, -.04], R: [.1, -.04] } },
+  pointOut: { arms: { L: [.3, -.1], R: { ik: [.6, -.3], bend: 1 } }, legs: { L: [.14, -.04], R: [.1, -.02] } },
+  recoil: { arms: { L: [1.6, -.4], R: [1.6, .4] }, legs: { L: [-.08, .05], R: [.28, -.1] } },
+  leanIn: { arms: { L: [.5, -.3], R: [.5, .3] }, legs: { L: [.22, -.08], R: [.05, -.02] } },
 };
 
 function ik(side, sx, sy, tx, ty, l1, l2, bend = 1) {

@@ -11,6 +11,26 @@ const backOut = t => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t -
 const elastic = t => t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (2 * Math.PI) / 3) + 1;
 const TAU = Math.PI * 2;
 
+// ---------- 2.5D parallax convention (standing, added 2026-12-06) ----------
+// Characters stay flat 2D - never give drawStick itself depth. Only
+// backgrounds/sets use this: call applyCam(ctx, cam, depth) once per layer,
+// farthest first, with a LOWER depth for farther-feeling layers (depth<1 moves
+// less than the camera, depth=1 tracks it fully - this is the engine's
+// existing applyCam(ctx, cam, depth) parameter, now used deliberately as a
+// layering tool rather than avoided). Suggested bands - pick values per set,
+// these are starting points, not hardcoded requirements:
+const PARALLAX = { far: 0.3, mid: 0.6, near: 0.85, fg: 1 };
+// Compute a world point's actual screen position for a GIVEN parallax depth -
+// use this to verify any far/mid/near-layer element's placement instead of
+// eyeballing world coordinates, the same way depth=1 elements are already
+// checked (see the pipeline doc's "verify screen position under the shot's
+// camera" standing rule). Mirrors applyCam's own transform math exactly.
+function screenPos(cam, depth, worldX, worldY) {
+  const z = 1 + (cam.z - 1) * depth;
+  const camX = 540 + (cam.x - 540) * depth, camY = 960 + (cam.y - 960) * depth;
+  return [540 + z * (worldX - camX), 960 + z * (worldY - camY)];
+}
+
 // keyframes: [[t, v], ...] (v number or array), easing per segment
 function kf(t, keys, fn = ease) {
   if (t <= keys[0][0]) return keys[0][1];
