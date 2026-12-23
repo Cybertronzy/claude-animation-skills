@@ -1,7 +1,22 @@
 import numpy as np, soundfile as sf, json
 from scipy import signal
 SR = 44100
-import json as _j, os as _os
+import json as _j, os as _os, sys as _sys
+def _find_kit(start):
+    d = start
+    for _ in range(8):
+        cand = _os.path.join(d, "kit")
+        if _os.path.isfile(_os.path.join(cand, "setup.sh")): return _os.path.realpath(cand)
+        parent = _os.path.dirname(d)
+        if parent == d: break
+        d = parent
+    return None
+_KIT = _find_kit(_os.getcwd())
+if _KIT: _sys.path.insert(0, _KIT)
+try:
+    import audio_sync
+except ImportError:
+    audio_sync = None
 WARP = _j.load(open('audio/warp.json')) if _os.path.exists('audio/warp.json') else None
 def toNew(x):
     if not WARP: return x
@@ -13,11 +28,21 @@ def toNew(x):
 DUR = (WARP['new_end'] + 0.6 if WARP else 37.4) + 0.6
 N = int(DUR * SR)
 rng = np.random.default_rng(3)
+# Onsets detected in the ACTUAL recorded voiceover (word/consonant attacks).
+# place(..., sync=True) snaps a hand-picked SFX time onto the nearest one
+# (within ~120ms) so percussive hits (ticks/whooshes/pops/chimes) land exactly
+# on the beat of the speech instead of a guessed offset. Sustained cues
+# (pads, drones, chord progressions) should pass sync=False (the default) -
+# their start time is a deliberate mood choice, not a word-sync point.
+ONSETS = audio_sync.load_onsets('audio/vo.wav') if (audio_sync and _os.path.exists('audio/vo.wav')) else None
 def T(n): return np.arange(n) / SR
 def env(n, a=.005, d=.2, curve=4):
     t = T(n); e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-np.maximum(0, t - a) * curve / max(d, 1e-4)); return e
-def place(buf, x, at, g=1.0):
-    i = int(toNew(at) * SR); j = min(len(buf), i + len(x))
+def place(buf, x, at, g=1.0, sync=False):
+    t = toNew(at)
+    if sync and ONSETS is not None:
+        t = audio_sync.snap(t, ONSETS)
+    i = int(t * SR); j = min(len(buf), i + len(x))
     if i < 0 or i >= len(buf): return
     buf[i:j] += x[:j - i] * g
 def bp(x, lo, hi, order=2):
