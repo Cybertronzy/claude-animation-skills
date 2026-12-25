@@ -13,12 +13,12 @@ const TOTAL_FRAMES = Math.round(DUR * FPS);
 const grains = [];
 for (let k = 0; k < 4; k++) { const g = document.createElement('canvas'); g.width = g.height = 256; const gc = g.getContext('2d'); const id = gc.createImageData(256, 256); const R = rng(k + 11); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 120; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); grains.push(g); }
 
-// captions: 1-3 word chunks
+// captions: 2-4 word chunks (channel rule since 2026-12-17)
 const CHUNKS = (() => {
   const ch = []; let cur = null;
   WORDS.forEach((w, i) => {
     const prev = WORDS[i - 1];
-    const brk = !cur || cur.words.length >= 2 || (cur.text + ' ' + w.w).length > 13 || /[.,?!]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
+    const brk = !cur || cur.words.length >= 4 || (cur.text + ' ' + w.w).length > 28 || /[.,?!]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
     if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
   });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; });
@@ -26,13 +26,22 @@ const CHUNKS = (() => {
 })();
 // caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits and % stay)
 const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/[^\p{L}\p{N}% ]/gu, '').replace(/\s+/g, ' ').trim();
+// Gold = any word with a digit or %, plus words a reel lists in shots.js: window.PUNCH = ['bullet', ...]
+const CAP_ACCENT = '#FFD166', CAP_MAXW = 860;
+const capHot = w => /[\d%]/.test(w) || (window.PUNCH || []).includes(w);
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
+  const words = capText(c.text).split(' ').filter(Boolean); if (!words.length) return;
   const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);
-  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
-  text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 13, 'Poppins', 700);
-  ctx.shadowColor = 'transparent'; text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 0, 'Poppins', 700);
+  let size = 76, ws, gap, total;
+  const measure = () => { ctx.font = `700 ${size}px Poppins`; ws = words.map(w => ctx.measureText(w).width); gap = size * .3; total = ws.reduce((a, b) => a + b, 0) + gap * (words.length - 1); };
+  measure(); if (total > CAP_MAXW) { size = Math.floor(size * CAP_MAXW / total); measure(); }
+  for (const pass of [0, 1]) {   // outlines first, so one word's outline never covers its neighbour
+    ctx.shadowColor = pass ? 'transparent' : 'rgba(0,0,0,.55)'; ctx.shadowBlur = pass ? 0 : 18; ctx.shadowOffsetY = pass ? 0 : 5;
+    let x = -total / 2;
+    words.forEach((w, i) => { text(ctx, w, x + ws[i] / 2, 0, size, capHot(w) ? CAP_ACCENT : '#fff', '#111', pass ? 0 : 13, 'Poppins', 700); x += ws[i] + gap; });
+  }
   ctx.restore();
 }
 function renderShot(ctx, i, t) {

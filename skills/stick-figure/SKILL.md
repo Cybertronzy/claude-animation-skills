@@ -1,6 +1,6 @@
 ---
 name: stick-figure
-description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s) from a question or topic. A bright cartoon world with thick outlines, stick people with big white heads and faces, constant camera motion, whip transitions, 1 to 2 word captions, a playful underscore and cartoon sound effects, all generated in code and timed to the voiceover word by word. Use when the user runs /stick-figure or asks for a stick-figure, stickman or cartoon "what if" explainer.
+description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s) from a question or topic. A bright cartoon world with thick outlines, stick people with big white heads and faces, constant camera motion, whip transitions, 2 to 4 word captions, a playful underscore and cartoon sound effects, all generated in code and timed to the voiceover word by word. Use when the user runs /stick-figure or asks for a stick-figure, stickman or cartoon "what if" explainer.
 ---
 
 # /stick-figure
@@ -11,7 +11,7 @@ description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s
 │      ◯   ◯           │  stick people with big white heads, expressive faces
 │     /|\ /|\          │
 │     / \ / \  🛢       │
-│     eye patch        │  1-2 word captions, lowercase, ~70% down
+│     eye patch        │  2-4 word captions, lowercase, ~70% down
 └──────────────────────┘
 ```
 
@@ -54,10 +54,10 @@ A reel is one folder:
 7. **Stills.** From the folder: `node "$ENGINE/tools/render.js" stills 1.5,4.2,9.0` writes `stills/` (if the browser binary isn't where Playwright expects it, set `CHROME=/usr/bin/google-chrome` or similar before the render/make.sh commands - both accept it). Look at the busiest moments and fix them before a full render - especially any shot whose camera (`cam.x/y/z`) or prop/character coordinates were pushed well outside the normal world-space range used elsewhere (e.g. to imply extreme scale or distance): `applyCam`'s math is easy to get wrong in a way that pushes the subject half or fully off-frame while still looking fine in the code. Check a still from inside that exact shot, not just its neighbors.
 8. **Sound.** Edit the cues in `audio.py` against the word times.
 9. **Build.** `bash "$ENGINE/make.sh" <reel>` (keeps `audio/vo.wav`; pass `kokoro`, `elevenlabs` or a file to replace it). `WORKERS=8` on a machine with more cores. `AUDIO_ONLY=1` remixes the sound without re-rendering.
-10. **Brand.** Every reel gets the channel bug and outro before handoff - never skip this step. From the kit: `bash "$KIT/post/add_intro_outro.sh" <reel>/<name>.mp4 <reel>/<name>_final.mp4 "@HuhTronz" "FOR MORE" "<Q2 text>"`. This bakes in the persistent top-right watermark (sized tight around the glyph + handle, not a trailing pill), a quick confirming open sting synced to the watermark's pop-in, and the FOLLOW outro card with its own closing sting (the open/close pair is the brand's audio signature, so both play on every reel). Q2 itself is both spoken and shown: the script synthesizes a short Kokoro VO line (same narrator voice) asking Q2 plus "Let us know in the comments!" and automatically extends the outro card to fit it, with the on-screen Q2 text popping in large, above the FOLLOW CTA (not a small secondary caption below it), right as the narrator starts asking. After Q2, the same narrator always signs off out loud too ("Follow HuhTronz for more! Let's meet again in our next video. Have a great time!" - this exact line is the hardcoded default in `add_intro_outro.sh`'s `SIGNOFF` variable, naming the channel directly rather than saying "our channel") - the card stretches further to fit that as well, so it is genuinely the last thing anyone hears. Q2 itself should be a genuine comment-prompting question, not dressed up as binary: don't tack on "Yes/No" (or any forced binary framing) to a question whose honest answer isn't actually yes-or-no - that reads as a mismatch and discourages the real, varied answers an open question invites.
+10. **Brand.** Every reel gets the watermark before handoff: `bash "$KIT/post/add_intro_outro.sh" <reel>/<name>.mp4 <reel>/<name>_final.mp4 "@HuhTronz"`. It adds the persistent top-right watermark and a quick open sting. There is no outro card, no FOLLOW badge and no spoken sign-off: the reel ends cold on its payoff line. Q2 is posted as the pinned comment only, and stays a genuine open question (no forced yes/no). Captions are 2-4 words, with gold on numbers and on any word listed in `window.PUNCH` in shots.js.
 11. **Hand over** `<reel>/<name>_final.mp4`, plus Q2 again as the ready-to-paste pinned comment for the moment it's uploaded (on-screen text and an actual pinned comment both matter - the overlay drives the tap, the pin gives it somewhere to land).
 
 ## Style
-- Captions: Poppins Bold, white with a dark outline, 1 to 2 words, lowercase, no punctuation (`capText()` in `main.js` does it; digits and `%` stay). No em dashes anywhere on screen.
+- Captions: Poppins Bold, white with a dark outline, 2 to 4 words (gold on numbers and `window.PUNCH` words), lowercase, no punctuation (`capText()` in `main.js` does it; digits and `%` stay). No em dashes anywhere on screen.
 - Bright saturated palette, ink outlines (`#221c22`), soft contact shadows, slow push-ins with handheld drift, whip transitions with motion blur. An impact is a burst, a shake and a flash.
 - SFX sit under the voice (gain about 0.38). The music is a quiet plucked underscore, ducked under the voice, never a loud loop at the start.
