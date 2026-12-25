@@ -85,7 +85,7 @@ put(sfx,engine(cF-cE,85,85),cE,.10); put(sfx,slide(380,820,.8,0),at(4,3)-.1,.20,
 put(sfx,pop(560),at(5,1),.4); no=at(5,6); put(sfx,buzz(.45),no,.40); put(sfx,thud(80,.3),no,.4); go=at(5,8); put(sfx,ding(),go-.15,.18,.3,.3); put(sfx,whoosh(.9,220,5200,.3),go+.08,.5,.6,.3); put(sfx,slide(620,260,.6,7),go+.15,.14,.4)
 for k in range(3): put(sfx,pop(420+k*140),cG+.15+k*.2,.36,-.3+.3*k,.2)
 put(sfx,pop(420),cG2+.03,.38); put(sfx,teeth(.6),cG2+.3,.24); put(sfx,bell(1319,.6,7),at(6,7),.32,-.4,.3); put(sfx,pop(700),cG2+.3,.38); put(sfx,slide(500,300,.7,3),at(6,10),.10,0,.4)
-for a_,b_ in ((at(7,2),at(7,4)),(at(7,6),at(7,8))): put(sfx,pop(440),a_-.15,.36,-.4); put(sfx,slide(300,900 if b_>31.5 else 600,.55,0),b_-.05,.18,.2); put(sfx,bell(1175,.7,6),b_+.05,.36,.4,.4); put(sfx,thud(80,.25),b_+.45,.3,.2)
+for a_,b_ in ((at(7,1),at(7,3)),(at(7,5),at(7,7))): put(sfx,pop(440),a_-.15,.36,-.4); put(sfx,slide(300,900 if b_==at(7,7) else 600,.55,0),b_-.05,.18,.2); put(sfx,bell(1175,.7,6),b_+.05,.36,.4,.4); put(sfx,thud(80,.25),b_+.45,.3,.2)
 hit=at(8,2); put(sfx,tick(1),hit,.8); put(sfx,thud(90,.25),hit,.5); put(sfx,buzz(.55),hit+.1,.50); put(sfx,crash(.5),hit+.12,.10)
 put(sfx,engine(cJ-cI2+.1,90,190),cI2,.34); put(sfx,bed(cJ-cI2,200,1400,7,.5),cI2,.10)
 for k in range(8): put(sfx,thud(95,.12),cI2+.1+k*.24*(1-k*.035),.26,(-1)**k*.2)
