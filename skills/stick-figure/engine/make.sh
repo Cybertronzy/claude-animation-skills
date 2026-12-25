@@ -46,7 +46,7 @@ echo "== music + sfx mix"
 if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
   echo "== rendering shots with $WORKERS workers"
   rm -rf seg; mkdir -p seg
-  N=$(grep -c "SHOTS.push" web/shots.js)
+  N=$(grep -o "SHOTS\.push(" web/shots.js | wc -l)
   pids=()
   for ((w = 0; w < WORKERS; w++)); do
     ids=""; for ((i = w; i < N; i += WORKERS)); do ids="${ids:+$ids,}$i"; done
