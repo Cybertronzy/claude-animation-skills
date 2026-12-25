@@ -1,0 +1,127 @@
+window.PUNCH = ['itself', 'stuck', 'foggy', 'delays', 'invisible', 'beams', 'bend', 'bigger', 'fewer', 'special', 'no', 'strange', 'more', 'automatic', 'eye', 'find', "can't"];
+const at = (l, i) => WORDS.filter(w => w.line === l)[i].s;
+const handheld = (t, a = 4) => shake(t * .35, a, 1, 2);
+const SHOTS = [];
+const cB = at(1, 0) - .1, cC = at(2, 0) - .1, cC2 = at(2, 7) - .1, cD = at(3, 0) - .1, cE = at(4, 0) - .1, cF = at(5, 0) - .1, cG = at(6, 0) - .1, cG2 = at(6, 4) - .1, cH = at(7, 0) - .1, cI = at(8, 0) - .1, cI2 = at(8, 4) - .1, cJ = at(9, 0) - .1, cJ2 = at(9, 9) - .1;
+const WORRY = { wide: 1, mouth: 'wobble', brow: { ang: .4, up: .5 }, pupil: .5 };
+
+// A: hook. smug jet, fog rolls in
+SHOTS.push({ start: 0, end: cB, tr: 'whip', draw(ctx, lt, t) {
+  const st = at(0, 5), q = ease(clamp((lt - st + .35) / 1.25)), hh = handheld(t, 4), cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1.03 + .05 * ease(clamp(lt / 3)), r: 0 }; airfield(ctx, t, cam, { gy: 1120, sky: ['#2f6fd0', '#ffcf9a'], tx: 330, wx: 900 });
+  applyCam(ctx, cam, .5); fog(ctx, t, { y: 1000, h: 90, a: .55, n: 12, r: 330 }); applyCam(ctx, cam, 1); const b = Math.abs(Math.sin(t * 5)) * (1 - q) * 14; shadow(ctx, 470, 1262, 700, .3); const drop = ease(clamp((lt - 1.75) / .4));
+  jet(ctx, 470, 1010 - b, 400, { gear: 1, face: drop > .1 ? Object.assign({}, WORRY, { look: [.9, -.1] }) : { mouth: 'smirk', brow: { up: .9, one: 1 } }, wear: 'shades', wearDy: drop * .27 , wearRot: drop * .22 });
+  bank(ctx, lerp(1270, 1000, q), t, { y0: 800, y1: 2050 }); fog(ctx, t, { y: 800, h: 500, a: .5 * q, n: 12, r: 420, seed: 3, sp: -160 }); fog(ctx, t, { y: 1260, h: 160, a: .5, n: 9, r: 380, seed: 8 });
+  applyCam(ctx, cam, 0); drawHookTitle(ctx, ['IT CAN LAND', 'ITSELF. SO WHY', 'IS IT STUCK?'], Math.max(lt, .22), { accentIndex: 2, holdUntil: 2.65, fadeDur: .2, y: 280, size: 112, lineH: 120, maxW: 900 });
+} });
+
+// B: departures board
+SHOTS.push({ start: cB, end: cC, tr: 'whip', draw(ctx, lt, t) {
+  const hh = handheld(t, 3), n = pop(lt, at(1, 8) - cB - .05), cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1.02 + lt * .012, r: 0 }; id(ctx); ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#ffb16b'], [1, '#f0705a']]); ctx.fillRect(0, 0, W, H); applyCam(ctx, cam, 1); for (let i = 0; i < 9; i++) { ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(-80 + i * 150, 0, 70, 1240); } ctx.fillStyle = lg(ctx, 0, 1230, 0, 1900, [[0, '#ffd9b0'], [1, '#c96a55']]); ctx.fillRect(-300, 1230, 1700, 900); line(ctx, -300, 1230, 1400, 1230, 9);
+  rrect(ctx, 80, 300, 920, 660, 34); fillStroke(ctx, '#201a3d', 14); rrect(ctx, 80, 300, 920, 96, [34, 34, 0, 0]); fillStroke(ctx, '#ffd23a', 14); text(ctx, 'DELHI DEPARTURES', 540, 350, 58, INK); const C = ['MUMBAI', 'CHENNAI', 'KOLKATA', 'GOA', 'PUNE', 'KOCHI'];
+  C.forEach((c, i) => { const y = 448 + i * 88, f = clamp((lt - .55 - i * .27) / .22), late = f > .5; ctx.fillStyle = i % 2 ? '#2b2450' : '#332b5e'; ctx.fillRect(100, y - 38, 880, 76); text(ctx, ['06:10', '06:25', '06:40', '07:05', '07:20', '07:45'][i], 130, y + 2, 50, '#ffd98a', INK, 0, 'Poppins', 700, 'left'); text(ctx, c, 318, y + 2, 50, '#fff', INK, 0, 'Poppins', 700, 'left'); ctx.save(); ctx.translate(818, y); ctx.scale(1, Math.max(.06, Math.abs(Math.cos(f * Math.PI)))); rrect(ctx, -142, -30, 284, 60, 12); ctx.fillStyle = late ? '#ff4f5e' : '#35b266'; ctx.fill(); text(ctx, late ? 'DELAYED' : 'ON TIME', 0, 2, 45, '#fff'); ctx.restore(); });
+  const sad = lt > 1.6; shadow(ctx, 330, 1552, 200, .28); guy(ctx, { x: 330, y: 1548, s: 600, h: sad ? { R: [.13, -.2], L: [-.1, .2] } : { R: [.12, .16], L: [-.1, .2] }, elbow: { R: sad ? 1 : -1, L: 1 }, neck: -.12, face: sad ? { wide: 1, mouth: 'yell', open: .75, look: [.3, -1], brow: { ang: .35, up: .7 } } : { mouth: 'smile', look: [.4, -.9], brow: { up: .6 } } });
+  shadow(ctx, 760, 1552, 200, .28); guy(ctx, { x: 760, y: 1548, s: 600, flip: -1, c: GREEN, h: { R: [.08, .2], L: [-.08, .2] }, neck: -.1, face: { lid: sad ? .4 : 0, mouth: sad ? 'flat' : 'smile', look: [.2, -.7], brow: { up: .3 } } }); ctx.save(); ctx.translate(545, 1470); rrect(ctx, -72, -92, 144, 172, 22); fillStroke(ctx, '#3f8dff', 10); line(ctx, -36, -80, -36, 70, 7); line(ctx, 36, -80, 36, 70, 7); rrect(ctx, -30, -126, 60, 36, 12); ctx.lineWidth = 11; ctx.strokeStyle = INK; ctx.stroke(); star5(ctx, 0, 0, 27, .2); ctx.restore();
+  if (n > 0) { ctx.save(); ctx.translate(540, 670); ctx.rotate(-.05); ctx.scale(n, n); burst(ctx, 0, 0, 330, 16, '#fff', 5, .8); text(ctx, '728', 0, -46, 200, '#ff4f5e', INK, 26); text(ctx, 'DELAYS', 0, 92, 84, INK); ctx.restore(); } text(ctx, 'Delhi airport, 23 December 2026 (Flightradar24)', 540, 256, 36, '#fff', INK, 9);
+} });
+
+// C1: not even looking
+SHOTS.push({ start: cC, end: cC2, tr: 'cut', draw(ctx, lt, t) {
+  const cam = { x: 540, y: 960, z: 1 + lt * .05, r: 0 }; id(ctx); ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#9cc0ea'], [1, '#e8f1fc']]); ctx.fillRect(0, 0, W, H); applyCam(ctx, cam, .4); fog(ctx, t, { y: 200, h: 1400, a: .6, n: 16, r: 520, sp: 130 }); applyCam(ctx, cam, 1); const y = 850 + Math.sin(t * 2.3) * 24;
+  jetFront(ctx, 540, y, 168, { t, rot: Math.sin(t * 1.7) * .06, face: { mouth: 'o', brow: null }, wear: 'mask' }); for (let i = 0; i < 3; i++) { const q = (lt * .7 + i * .33) % 1; ctx.save(); ctx.globalAlpha = Math.sin(q * Math.PI); ctx.translate(650 + q * 170 + i * 10, y - 60 - q * 260); ctx.rotate(Math.sin(t * 4 + i) * .2); circle(ctx, -14, 26, 17); ctx.fillStyle = INK; ctx.fill(); line(ctx, 0, 26, 0, -40, 9); line(ctx, 0, -40, 28, -26, 12); ctx.restore(); }
+  fog(ctx, t, { y: 1100, h: 700, a: .75, n: 12, r: 480, sp: 170, seed: 9 }); label(ctx, 'NOT LOOKING', 540, 420, 104, '#ff7fa5', pop(lt, at(2, 2) - cC));
+} });
+
+// night-vision set shared by the beam shots
+const AX = 905, AY = 1175;
+const xray = (ctx, t, cam) => { id(ctx); ctx.fillStyle = lg(ctx, 0, 0, 0, 1300, [[0, '#0f1b5c'], [1, '#2b56a8']]); ctx.fillRect(0, 0, W, H); applyCam(ctx, cam, .3); fog(ctx, t, { y: 250, h: 900, a: .2, n: 14, r: 480, col: '140,190,255', sp: 90 }); applyCam(ctx, cam, .6); ctx.save(); ctx.globalAlpha = .55; tower(ctx, 560, 1212, .8); ctx.restore(); applyCam(ctx, cam, 1); ctx.fillStyle = lg(ctx, 0, 1210, 0, 1900, [[0, '#2f3f88'], [1, '#131a4a']]); ctx.fillRect(-600, 1210, 2400, 1000); line(ctx, -600, 1210, 1800, 1210, 9); for (let i = 0; i < 10; i++) { rrect(ctx, 60 + i * 130, 1262, 76, 14, 6); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill(); } };
+const antenna = (ctx, x, y, col) => { line(ctx, x, y + 40, x, y - 40, 20); line(ctx, x, y + 40, x, y - 40, 9, '#e6ecf7'); for (const d of [-32, -4, 24]) { line(ctx, x - 34, y + d - 6, x + 34, y + d - 6, 20); line(ctx, x - 34, y + d - 6, x + 34, y + d - 6, 10, col); } };
+// C2: two beams
+SHOTS.push({ start: cC2, end: cD, tr: 'cut', draw(ctx, lt, t) {
+  const hh = handheld(t, 3), cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1.02 + lt * .015, r: 0 }, on = clamp((lt - .1) / .4), on2 = clamp((lt - .35) / .4); xray(ctx, t, cam);
+  beam(ctx, AX, AY - 30, AX - 1130 * on, AY - 30 - 720 * on, 88, '255,70,190', t, 0, on); beam(ctx, AX, AY - 20, AX - 1130 * on2, AY - 20 - 610 * on2, 88, '40,225,255', t, 0, on2); antenna(ctx, AX, AY, '#ff5ac0'); antenna(ctx, AX + 74, AY + 6, '#3fe0ff');
+  const k = lerp(.74, .5, clamp(lt / 2.9)), x = AX - 1130 * k, y = AY - 30 - 720 * k; jet(ctx, x, y - 30 + Math.sin(t * 4) * 6, 250, { rot: .16, gear: .6, wear: 'mask', face: { mouth: 'grin', brow: null } });
+  const a = pop(lt, at(2, 9) - cC2), b = pop(lt, at(2, 10) - cC2); label(ctx, 'UP / DOWN', 690, 560, 80, '#ff8fd6', a); label(ctx, 'LEFT / RIGHT', 330, 1110, 80, '#6df0ff', b);
+  if (lt < .22) { id(ctx); ctx.fillStyle = `rgba(255,255,255,${.8 * (1 - lt / .22)})`; ctx.fillRect(0, 0, W, H); }
+} });
+
+// D: someone bends the beams
+SHOTS.push({ start: cD, end: cE, tr: 'whip', draw(ctx, lt, t) {
+  const bd = at(3, 7) - cD, B = ease(inv(bd - .15, bd + .3, lt)), hh = shake(t, 4 + B * 7, 1, 2), cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1.03 + B * .04, r: B * Math.sin(t * 13) * .006 }; xray(ctx, t, cam);
+  const p1 = beam(ctx, AX, AY - 30, AX - 1130, AY - 750, 88, '255,70,190', t, B * 74); beam(ctx, AX, AY - 20, AX - 1130, AY - 630, 88, '40,225,255', t, -B * 74); antenna(ctx, AX, AY, '#ff5ac0'); antenna(ctx, AX + 74, AY + 6, '#3fe0ff');
+  const [x, y] = p1(.66), w = B * Math.sin(t * 17); jet(ctx, x + 20, y - 30 + w * 26, 235, { rot: .16 + w * .16, gear: .6, face: B > .3 ? { wide: 1, mouth: 'yell', look: [.8, .8], brow: { ang: .4, up: .9 }, pupil: .36 } : { mouth: 'smile', look: [.6, .6], brow: { up: .3 } } });
+  const e = ease(clamp(lt / 1.7)), X = lerp(-330, 640, e); shadow(ctx, X, 1330, 420, .35); jet(ctx, X, 1160 - Math.abs(Math.sin(t * 9)) * (1 - e) * 8, 245, { col: PLUM, gear: 1, face: B > .4 ? { mouth: 'grit', look: [-.2, -.9], wide: 1, brow: { ang: .4, up: .7 } } : { mouth: 'smile', shut: 1, brow: { up: .4 } } });
+  if (B > 0) { for (let i = 0; i < 3; i++) { const q = (lt * 1.6 + i / 3) % 1; ctx.save(); ctx.globalAlpha = B * (1 - q); ctx.beginPath(); ctx.arc(AX - 40, 1090, 60 + q * 150, 3.4, 5.6); ctx.lineWidth = 13; ctx.strokeStyle = '#ffd23a'; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); } label(ctx, 'OOPS', 700, 480, 140, '#ffd23a', pop(lt, bd + .15)); }
+} });
+
+// E: bigger gaps, from above
+SHOTS.push({ start: cE, end: cF, tr: 'whip', draw(ctx, lt, t) {
+  const g = ease(inv(at(4, 3) - cE - .1, at(4, 3) - cE + .9, lt)), cam = { x: 540, y: 960, z: 1.02 + lt * .012, r: -.05 }; id(ctx); ctx.fillStyle = '#5cbf73'; ctx.fillRect(0, 0, W, H); applyCam(ctx, cam, 1); const R = rng(6); for (let i = -2; i < 9; i++) for (let j = -2; j < 13; j++) { ctx.fillStyle = ['#6fcb80', '#53b56b', '#8ad37a', '#4aa864'][Math.floor(R() * 4)]; ctx.fillRect(i * 190, ((j * 190 + t * 55) % 2850) - 380, 182, 182); }
+  // runway stays at the top
+  rrect(ctx, 400, -260, 280, 720, 10); fillStroke(ctx, '#59618a', 12); for (let i = 0; i < 6; i++) { ctx.fillStyle = '#fff'; ctx.fillRect(528, -200 + i * 105, 24, 62); } for (let i = 0; i < 7; i++) { ctx.fillStyle = '#fff'; ctx.fillRect(424 + i * 35, 390, 20, 54); }
+  ctx.save(); ctx.setLineDash([20, 18]); line(ctx, 540, 470, 540, 2100, 8, 'rgba(255,255,255,.7)'); ctx.restore(); const gap = lerp(235, 470, g), cs = [TEAL, CORAL, AMBER, PLUM, '#3f8dff', LEAF], y0 = 590 + Math.sin(t * 2) * 5; cs.forEach((c, i) => jetTop(ctx, 540 + Math.sin(t * 2 + i) * 6, y0 + i * gap, 118, 0, c, 1));
+  if (g > .5) { const p = pop(g, .5, .4); for (let i = 0; i < 2; i++) { const a = y0 + i * gap + 140, b = y0 + (i + 1) * gap - 145, x = 760; ctx.save(); ctx.globalAlpha = clamp(p); line(ctx, x, a, x, b, 24); line(ctx, x, a, x, b, 11, '#ffd23a'); for (const [yy, s] of [[a, -1], [b, 1]]) { path(ctx, [[x - 38, yy], [x + 38, yy], [x, yy + s * 44]]); fillStroke(ctx, '#ffd23a', 9); } ctx.restore(); } }
+  fog(ctx, t, { y: 200, h: 1500, a: .42, n: 14, r: 460, sp: 110, seed: 12 }); applyCam(ctx, cam, 0); label(ctx, 'BIGGER GAPS', 540, 330, 112, '#ffd23a', pop(lt, at(4, 3) - cE)); label(ctx, 'Up to 50% bigger in fog (NATS, UK)', 540, 420, 42, '#fff', pop(lt, at(4, 3) - cE + .15));
+} });
+
+// F: fog licence please
+SHOTS.push({ start: cF, end: cG, tr: 'whip', draw(ctx, lt, t) {
+  const no = at(5, 6) - cF, go = at(5, 8) - cF, hh = handheld(t, 4), cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1.02 + lt * .012, r: 0 }, q = Math.max(0, lt - go - .1); applyCam(ctx, cam, .1); drawSky(ctx, '#ff8f7a', '#ffe6b8', -200, 1500); applyCam(ctx, cam, .4); for (const [x, y, s, k] of [[180, 1010, 120, 1], [900, 620, 90, 2], [560, 1180, 150, 3]]) drawCloud(ctx, x, y, s, k); applyCam(ctx, cam, 1);
+  const X = 720 + q * q * 1900, bk = Math.sin(t * 4) * 9; jet(ctx, X, 930 + bk - q * 90, 285, { col: CORAL, flip: q > .02 ? 1 : -1, gear: 0, rot: q > .02 ? -.14 : 0, face: q > .02 ? { mouth: 'frown', look: [-.6, 0], brow: { ang: .4 } } : lt > no ? { wide: 1, mouth: 'wobble', look: [.7, 0], brow: { ang: .45, up: .6 }, pupil: .42 } : { mouth: 'grin', look: [.7, -.1], brow: { up: .5 } } }); if (q > 0) hStreaks(ctx, t, .5 * clamp(q * 3), 1, 760, 1050, 12);
+  applyCam(ctx, cam, 1); drawCloud(ctx, 215, 1300, 190, 5); const pad = lt > no; guy(ctx, { x: 215, y: 1240, s: 620, c: GREEN, headFn: capHead(), h: pad ? { R: [.2, -.12], L: [-.1, .2] } : { R: [.17, .06], L: [-.1, .2] }, elbow: { R: 1, L: 1 }, hold: { R: (c, w) => { if (!pad) return; c.save(); c.translate(w[0], w[1] - .02); line(c, 0, 0, 0, -.13, .035); circle(c, 0, -.2, .115); fillStroke(c, '#ff4f5e', .015); text(c, 'NO', 0, -.198, .11, '#fff'); c.restore(); } }, face: pad ? { mouth: 'flat', look: [.7, 0], brow: { ang: -.3 } } : { mouth: 'smile', look: [.7, -.2], brow: { up: .5 } } });
+  const p = pop(lt, at(5, 1) - cF); sign(ctx, 540, 430, 700, 250, '#fff', p, c => { rrect(c, -350, -125, 700, 78, [26, 26, 0, 0]); fillStroke(c, '#3f8dff', 11); text(c, 'PILOT CARD', 0, -84, 48, '#fff'); text(c, 'Fog training', -300, 40, 66, INK, INK, 0, 'Poppins', 700, 'left'); rrect(c, 210, -6, 92, 92, 16); fillStroke(c, '#eef2fb', 9); const x = clamp((lt - no) / .16); if (x > 0) { line(c, 226, 10, 226 + 60 * clamp(x * 2), 10 + 60 * clamp(x * 2), 20, '#ff4f5e'); if (x > .5) line(c, 286, 10, 286 - 60 * (x * 2 - 1), 10 + 60 * (x * 2 - 1), 20, '#ff4f5e'); } });
+  sign(ctx, 770, 640, 330, 110, '#35b266', pop(lt, go - .15), c => { text(c, 'JAIPUR', -36, 3, 60, '#fff'); path(c, [[88, -30], [140, 0], [88, 30]]); fillStroke(c, '#fff', 6); });
+} });
+
+// G1: whisper
+SHOTS.push({ start: cG, end: cG2, tr: 'cut', draw(ctx, lt, t) {
+  const k = ease(clamp(lt / 1.4)), hh = handheld(t, 3), cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1 + k * .14, r: .03 * k }; rays(ctx, 540, 860, t, '#0e8f8a', '#17a79c'); applyCam(ctx, cam, 1); guy(ctx, { x: 540, y: 2420, s: 1900, neck: -.05 * k, headFn: capHead(), h: { R: [.13, -.2], L: [-.12, .2] }, elbow: { R: 1, L: 1 }, spread: 1, face: { mouth: 'smirk', look: [Math.sin(lt * 5) * .8, 0], brow: { up: .3, one: 1 }, turn: .1 } }); for (let i = 0; i < 3; i++) { const p = pop(lt, .15 + i * .2); ctx.save(); ctx.translate([150, 930, 800][i], [620, 700, 350][i] + Math.sin(t * 4 + i) * 12); ctx.rotate([-.2, .2, .1][i]); ctx.scale(p, p); text(ctx, '?', 0, 0, [170, 150, 180][i], ['#ffd23a', '#ff9fbd', '#fff'][i], INK, 26); ctx.restore(); }
+} });
+// G2: relaxed lander, nervous taker-offer
+SHOTS.push({ start: cG2, end: cH, tr: 'whip', draw(ctx, lt, t) {
+  id(ctx); ctx.fillStyle = '#ff9f43'; ctx.fillRect(0, 0, W, H); path(ctx, [[0, 985], [1080, 865], [1080, 1920], [0, 1920]]); ctx.fillStyle = '#3f63d8'; ctx.fill(); const cam = { x: 540, y: 960, z: 1.01 + lt * .01, r: 0 }; applyCam(ctx, cam, 1); for (let i = 0; i < 26; i++) { const R = rng(i + 3), x = R() * 1080, y = 200 + R() * 1500; circle(ctx, x, y, 8 + R() * 14); ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.fill(); }
+  const a = pop(lt, .02), m = at(6, 7) - cG2, b = pop(lt, .3), mr = ease(inv(m - .1, m + .3, lt)); ctx.save(); ctx.translate(540, 690); ctx.scale(a, a); jetFront(ctx, Math.sin(t * 30) * 2, 0, 150, { t, col: CORAL, gear: 1, face: { wide: 1, mouth: 'grit', look: [Math.sin(lt * 6) * .8, 0], brow: null, pupil: .5 }, wear: 'specs' }); ctx.restore(); label(ctx, 'TAKE-OFF', 540, 330, 104, '#fff', a); path(ctx, [[-20, 1000], [1100, 874]]); ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.stroke();
+  if (mr > 0) { ctx.save(); ctx.translate(175, 520); ctx.rotate(-.12); ctx.scale(mr, mr); burst(ctx, 0, 0, 135, 13, '#ffe14d', 5, .78); text(ctx, 'MORE', 0, 2, 66, INK); ctx.restore(); }
+  if (b > 0) { ctx.save(); ctx.translate(540, 1165 + Math.sin(t * 2.4) * 10); ctx.scale(b, b); jetFront(ctx, 0, 0, 104, { t, col: TEAL, face: { mouth: 'smile', brow: null }, wear: 'mask' }); ctx.restore(); label(ctx, 'LANDING', 540, 1480, 90, '#fff', b); }
+} });
+
+// H: 50 m against 125 m
+SHOTS.push({ start: cH, end: cI, tr: 'whip', draw(ctx, lt, t) {
+  const hh = handheld(t, 3), cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1.02 + lt * .008, r: 0 }; id(ctx); ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#6a4fd0'], [1, '#3a2f8f']]); ctx.fillRect(0, 0, W, H); applyCam(ctx, cam, 1); const px = 5.4;
+  const row = (y, m, c, name, t0, t1, f, wear) => { const a = pop(lt, t0); if (a <= 0) return; const e = ease(clamp((lt - t1) / .55)), L = m * px * e, x0 = 285; ctx.fillStyle = '#59618a'; rrect(ctx, 40, y, 1000, 120, 18); fillStroke(ctx, '#59618a', 10); for (let i = 0; i < 9; i++) { ctx.fillStyle = '#fff'; ctx.fillRect(70 + i * 112, y + 54, 60, 14); }
+    ctx.save(); ctx.beginPath(); ctx.rect(-200, y - 400, 1500, 540); ctx.clip(); bank(ctx, x0 + 95 + L, t, { y0: y - 60, y1: y + 60, seed: m }); ctx.restore(); ctx.save(); ctx.translate(175, y - 60); ctx.scale(a, a); jet(ctx, 0, 0, 140, { col: c, gear: 1, face: f, wear }); ctx.restore(); if (e > 0) { line(ctx, x0, y + 158, x0 + L, y + 158, 26); line(ctx, x0, y + 158, x0 + L, y + 158, 13, '#ffd23a'); for (const x of [x0, x0 + L]) { line(ctx, x, y + 134, x, y + 182, 24); line(ctx, x, y + 134, x, y + 182, 11, '#ffd23a'); } } text(ctx, name, 80, y - 260, 78, '#fff', INK, 17, 'Poppins', 700, 'left'); const p = pop(lt, t1 + .1); ctx.save(); ctx.translate(815, y - 258); ctx.scale(p, p); text(ctx, m + ' m', 0, 0, 130, '#ffd23a', INK, 25); ctx.restore(); };
+  row(585, 50, TEAL, 'LANDING', -.3, at(7, 4) - cH - .05, { mouth: 'smile', brow: null }, 'mask'); row(1075, 125, CORAL, 'TAKE-OFF', at(7, 6) - cH - .15, at(7, 8) - cH - .05, { wide: 1, mouth: 'o', look: [.9, 0], brow: { up: .8 } }); text(ctx, 'Minimum runway visibility at Delhi airport', 540, 1476, 34, '#fff', INK, 0);
+} });
+
+// I1: no button for that
+SHOTS.push({ start: cI, end: cI2, tr: 'whip', draw(ctx, lt, t) {
+  const hit = at(8, 2) - cI, k = clamp((lt - hit + .3) / .3), dn = lt > hit && lt < hit + .35 ? 1 : 0, sk = lt > hit && lt < hit + .5 ? shake(t * 2, 9) : [0, 0], cam = { x: 540 + sk[0], y: 960 + sk[1], z: 1.02 + lt * .02, r: 0 }; id(ctx); ctx.fillStyle = lg(ctx, 0, 0, 0, H, [[0, '#46507c'], [1, '#262c50']]); ctx.fillRect(0, 0, W, H); applyCam(ctx, cam, 1);
+  for (const [x, y] of [[170, 480], [910, 480], [170, 1500], [910, 1500]]) { circle(ctx, x, y, 92); fillStroke(ctx, '#141934', 14); circle(ctx, x, y, 74); ctx.lineWidth = 6; ctx.strokeStyle = '#7f8dc4'; ctx.stroke(); const a = Math.sin(t * 2 + x) * 1.2 - 1.57; line(ctx, x, y, x + Math.cos(a) * 58, y + Math.sin(a) * 58, 11, '#ff9f43'); circle(ctx, x, y, 10); ctx.fillStyle = '#fff'; ctx.fill(); }
+  for (let i = 0; i < 6; i++) { circle(ctx, 300 + i * 96, 230 + 170, 18); fillStroke(ctx, (Math.floor(t * 4) + i) % 3 ? '#4a5590' : ['#54e08a', '#ffd23a', '#ff5a7d'][i % 3], 7); }
+  rrect(ctx, 200, 640, 680, 560, 60); fillStroke(ctx, '#6673ad', 14); circle(ctx, 540, 960, 212); fillStroke(ctx, '#262c50', 12); circle(ctx, 540, 960 + (dn ? 0 : 0) + 20, 182); fillStroke(ctx, '#a3262f', 12); circle(ctx, 540, dn ? 972 : 935, 182); fillStroke(ctx, rg(ctx, 480, 860, 20, 300, [[0, '#ff9a8f'], [.5, '#ff4f5e'], [1, '#d42f45']]), 12); text(ctx, 'AUTO', 540, dn ? 950 : 912, 82, '#fff', INK, 0); text(ctx, 'TAKE-OFF', 540, dn ? 1024 : 986, 62, '#fff', INK, 0);
+  const hx = lerp(1150, 660, ease(k)), hy = lerp(1500, 1040, ease(k)) + (dn ? 30 : 0) + (lt > hit + .35 ? 90 * ease(clamp((lt - hit - .35) / .3)) : 0); ctx.save(); ctx.translate(hx, hy); ctx.rotate(-.75); for (const [w, c] of [[150, INK], [122, RED.shirt]]) line(ctx, 0, 190, 0, 900, w, c); for (const [e, c] of [[13, INK], [0, SKIN]]) { ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(-34 - e, -150 - e, 68 + e * 2, 220 + e * 2, 36 + e); ctx.fill(); ctx.beginPath(); ctx.roundRect(-92 - e, 0 - e, 184 + e * 2, 200 + e * 2, 70 + e); ctx.fill(); } for (const x of [-30, 22]) line(ctx, x, 20, x + 2, 78, 9); ctx.restore();
+  const n = pop(lt, hit + .12); if (n > 0) { ctx.save(); ctx.translate(540, 560); ctx.rotate(-.08); ctx.scale(n, n); burst(ctx, 0, 0, 260, 15, '#ffe14d', 5, .75); text(ctx, 'NOPE', 0, 4, 142, '#ff4f5e', INK, 26); ctx.restore(); }
+} });
+// I2: steering by eye
+SHOTS.push({ start: cI2, end: cJ, tr: 'cut', draw(ctx, lt, t) {
+  const v = 1 + lt * 1.3, hh = shake(t, 5 + lt * 2.5, 1.2, 1), st = Math.sin(t * 3.1) * .1; id(ctx); ctx.fillStyle = lg(ctx, 0, 0, 0, 900, [[0, '#c3d6ee'], [1, '#f2f7ff']]); ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(hh[0], hh[1]); const vx = 540, vy = 640; path(ctx, [[vx - 14, vy], [vx + 14, vy], [1500, 1500], [-420, 1500]]); ctx.fillStyle = lg(ctx, 0, vy, 0, 1300, [[0, '#dfe9f6'], [.35, '#8e99bb'], [1, '#4b5276']]); ctx.fill();
+  for (let i = 0; i < 14; i++) { const q = ((i / 14 + t * .5 * v) % 1), z = q * q, y = vy + z * 760, a = clamp((q - .32) / .25); for (const [dx, c] of [[0, '#fff'], [-760, '#ffd23a'], [760, '#ffd23a']]) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = rg(ctx, vx + dx * z, y, 1, 24 + z * 90, [[0, 'rgba(255,250,210,.95)'], [1, 'rgba(255,240,170,0)']]); ctx.fillRect(vx + dx * z - 130, y - 130, 260, 260); circle(ctx, vx + dx * z, y, 5 + z * 26); ctx.fillStyle = c; ctx.fill(); ctx.restore(); } } fog(ctx, t * 3, { y: 480, h: 260, a: .85, n: 12, r: 420, sp: 160 }); ctx.restore();
+  // window frame and dash
+  ctx.save(); ctx.translate(hh[0] * .4, hh[1] * .4); ctx.beginPath(); ctx.rect(-60, -60, 1200, 2040); ctx.roundRect(70, 390, 940, 700, 110); ctx.fillStyle = lg(ctx, 0, 0, 0, 1920, [[0, '#59658f'], [1, '#2b3158']]); ctx.fill('evenodd'); rrect(ctx, 70, 390, 940, 700, 110); ctx.lineWidth = 18; ctx.strokeStyle = INK; ctx.stroke(); for (let i = 0; i < 7; i++) { rrect(ctx, 230 + i * 92, 296, 62, 46, 12); fillStroke(ctx, (Math.floor(t * 3) + i) % 4 ? '#3a4274' : '#ffd23a', 7); } path(ctx, [[-60, 1150], [1140, 1150], [1140, 1980], [-60, 1980]]); fillStroke(ctx, '#3a4274', 12); for (const x of [180, 900]) { rrect(ctx, x - 120, 1190, 240, 170, 24); fillStroke(ctx, '#10152e', 10); ctx.beginPath(); for (let i = 0; i < 20; i++) ctx.lineTo(x - 95 + i * 10, 1280 + Math.sin(i * .6 + t * 9) * 30); ctx.lineWidth = 8; ctx.strokeStyle = '#54e08a'; ctx.stroke(); }
+  // yoke and hands
+  ctx.translate(540, 1590); line(ctx, 0, 0, 0, 500, 74); line(ctx, 0, 0, 0, 500, 48, '#59658f'); ctx.rotate(st); ctx.beginPath(); ctx.moveTo(-250, -130); ctx.lineTo(-215, 70); ctx.lineTo(215, 70); ctx.lineTo(250, -130); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.lineWidth = 92; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 66; ctx.strokeStyle = '#262c50'; ctx.stroke(); for (const s of [-1, 1]) { ctx.save(); ctx.translate(s * 238, -50); for (const [w, c] of [[150, INK], [122, RED.shirt]]) line(ctx, s * 60, 120, s * 230, 480, w, c); circle(ctx, 0, 0, 88); fillStroke(ctx, SKIN, 13); for (const d of [-34, 0, 34]) line(ctx, -s * 66, d, -s * 26, d, 10); ctx.restore(); } ctx.restore();
+  const p = pop(lt, at(8, 9) - cI2 - .1); if (p > 0) { ctx.save(); ctx.translate(540, 660); ctx.scale(p, p); for (const s of [-1, 1]) { ellipse(ctx, s * 150, 0, 128, 104); fillStroke(ctx, '#fff', 16); circle(ctx, s * 150 + Math.sin(t * 9) * 40, 6, 54); ctx.fillStyle = INK; ctx.fill(); circle(ctx, s * 150 + Math.sin(t * 9) * 40 - 18, -14, 15); ctx.fillStyle = '#fff'; ctx.fill(); } ctx.restore(); }
+} });
+
+// J1: perfect landing
+SHOTS.push({ start: cJ, end: cJ2, tr: 'cut', draw(ctx, lt, t) {
+  const td = at(9, 8) - cJ - .05, a = clamp(lt / td), y = lerp(430, 1010, ease(a)), dn = Math.max(0, lt - td), hh = shake(t, dn > 0 && dn < .35 ? 14 : 3), cam = { x: 540 + hh[0], y: 960 + hh[1], z: 1.04, r: 0 }; airfield(ctx, t, cam, { gy: 1130, sky: ['#7fa9dd', '#e6eefa'], scroll: t * 900, bare: 1 }); fog(ctx, t, { y: 300, h: 800, a: .75, n: 16, r: 480, sp: -420 }); shadow(ctx, 520, 1262, 700 * a, .3 * a);
+  if (dn > 0) for (let i = 0; i < 4; i++) { const q = clamp(dn * 1.7 - i * .1); if (q > 0 && q < 1) puff(ctx, 330 - q * 330 - i * 40, 1235 - q * 70, 44 + q * 80, 0, '#fff', i + 3, 1 - q); }
+  const b = dn > 0 ? Math.exp(-dn * 6) * Math.abs(Math.sin(dn * 16)) * 60 : 0; jet(ctx, 520, y - b, 370, { gear: 1, rot: dn > 0 ? 0 : lerp(.12, -.08, a), wear: 'shades', face: { mouth: dn > 0 ? 'grin' : 'smirk', brow: { up: .9 } } }); fog(ctx, t, { y: 1280, h: 200, a: .6, n: 10, r: 420, sp: -600, seed: 8 }); if (dn > 0) { confetti(ctx, 540, 760, dn * .9, 34, 5); label(ctx, 'PERFECT!', 540, 400, 140, '#ffd23a', pop(dn, .05)); }
+} });
+// J2: joins the queue
+SHOTS.push({ start: cJ2, end: at(9, 13) + 1.2, tr: 'cut', draw(ctx, lt, t) {
+  const zo = ease(clamp((lt - .1) / .85)), cam = { x: lerp(300, 560, zo), y: lerp(1090, 960, zo), z: lerp(1.75, 1, zo), r: 0 }; airfield(ctx, t, cam, { gy: 960, sky: ['#6d95cf', '#dfe9f7'], tx: 120, wx: 760 }); fog(ctx, t, { y: 780, h: 160, a: .8, n: 14, r: 380 }); applyCam(ctx, cam, 1); const cs = [CORAL, AMBER, PLUM, LEAF];
+  // queue shrinking into the fog, far to near
+  for (let i = 4; i >= 0; i--) { const s = [205, 158, 124, 98, 78][i], x = [270, 610, 850, 1030, 1165][i], y = [1080, 1000, 945, 905, 880][i]; shadow(ctx, x, y + s * .64, s * 1.8, .3); jet(ctx, x, y - (i ? Math.abs(Math.sin(t * 3 + i)) * 3 : 0), s, { col: i ? cs[i - 1] : TEAL, gear: 1, wear: i ? null : 'shades', wearDy: .27 * ease(clamp((lt - .25) / .3)), wearRot: .2 * ease(clamp((lt - .25) / .3)), face: i ? { lid: .5, mouth: 'flat', look: [.3, .2], brow: { ang: .2 } } : { mouth: lt > .35 ? 'wobble' : 'grin', wide: lt > .35, look: [.8, -.1], brow: { ang: .4, up: .5 } } }); fog(ctx, t, { y: y - 40, h: 120, a: .15 + i * .07, n: 9, r: 300, seed: i + 20 }); }
+  sign(ctx, 330, 600, 520, 170, '#ffd23a', pop(lt, .3), c => { text(c, 'TAKE-OFF QUEUE', 0, -34, 54, INK); text(c, 'you are no. 47', 0, 34, 50, '#a3262f'); }, 250); fog(ctx, t, { y: 1330, h: 260, a: .5, n: 9, r: 420, seed: 31 });
+} });
