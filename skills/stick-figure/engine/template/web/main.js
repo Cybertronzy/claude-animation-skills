@@ -15,17 +15,18 @@ for (let k = 0; k < 4; k++) { const g = document.createElement('canvas'); g.widt
 
 // captions: 2-4 word chunks (channel rule since 2026-12-17)
 const CHUNKS = (() => {
-  const ch = []; let cur = null;
-  WORDS.forEach((w, i) => {
-    const prev = WORDS[i - 1];
-    const brk = !cur || cur.words.length >= 4 || (cur.text + ' ' + w.w).length > 28 || /[.,?!]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
-    if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
+  // split each phrase (up to its punctuation) into even groups of 2-4 words, so no word is left alone
+  const ph = []; WORDS.forEach((w, i) => { const p = WORDS[i - 1]; if (!p || p.line !== w.line || /[.,?!]$/.test(p.w)) ph.push([]); ph[ph.length - 1].push(w); });
+  const ch = []; ph.forEach(P => {
+    let n = Math.ceil(P.length / 4), G;
+    for (; ; n++) { G = []; for (let k = 0; k < n; k++) G.push(P.slice(Math.round(k * P.length / n), Math.round((k + 1) * P.length / n))); if (n >= P.length || G.every(g => g.map(w => w.w).join(' ').length <= 28)) break; }
+    G.filter(g => g.length).forEach(g => ch.push({ words: g, text: g.map(w => w.w).join(' '), s: g[0].s, e: g[g.length - 1].e }));
   });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; });
   return ch;
 })();
-// caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits and % stay)
-const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/[^\p{L}\p{N}% ]/gu, '').replace(/\s+/g, ' ').trim();
+// caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits, % and apostrophes stay)
+const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/\u2019/g, "'").replace(/[^\p{L}\p{N}%' ]/gu, '').replace(/\s+/g, ' ').trim();
 // Gold = any word with a digit or %, plus words a reel lists in shots.js: window.PUNCH = ['bullet', ...]
 const CAP_ACCENT = '#FFD166', CAP_MAXW = 860;
 const capHot = w => /[\d%]/.test(w) || (window.PUNCH || []).includes(w);
