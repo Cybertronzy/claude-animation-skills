@@ -41,6 +41,30 @@ What's a mystery you can't believe nobody has solved?
 - Category: Education
 - Made for kids: No
 - Altered or AI content question: No (it is clearly a cartoon)
-- Subtitles: upload eel-mystery-captions.srt (English)
+- Video language: English. Subtitles: upload eel-mystery-captions.srt (English)
+- Automatic dubbing: turn on if YouTube Studio offers it
 - Thumbnail: eel-mystery-thumbnail.jpg
 - End screen: put a video box on the wooden screen on the right, from 7:16 to the end
+
+## Titles in other languages
+In YouTube Studio, open the video, choose Languages (or Subtitles), add the language, then paste the title and description. These are computer translations, not checked by a native speaker.
+
+**Hindi**
+वह जानवर जिसे पैदा होते आज तक किसी ने नहीं देखा
+आज तक किसी ने जंगली यूरोपीय ईल को पैदा होते नहीं देखा। न अंडे मिले, न माता-पिता। यह 2,300 साल पुराना रहस्य है।
+
+**Spanish**
+El animal que nadie ha visto nacer
+Nadie ha visto nacer a una anguila europea en libertad. Nadie ha encontrado sus huevos. Este misterio tiene 2.300 años.
+
+**Portuguese (Brazil)**
+O animal que ninguém jamais viu nascer
+Ninguém jamais viu uma enguia-europeia nascer na natureza. Ninguém encontrou os ovos. Este mistério tem 2.300 anos.
+
+**Indonesian**
+Hewan yang Kelahirannya Belum Pernah Dilihat Siapa Pun
+Belum ada yang pernah melihat sidat Eropa lahir di alam liar. Telurnya pun belum pernah ditemukan. Misteri ini sudah berusia 2.300 tahun.
+
+**French**
+L'animal que personne n'a jamais vu naître
+Personne n'a jamais vu naître une anguille européenne dans la nature. Personne n'a trouvé ses œufs. Ce mystère dure depuis 2 300 ans.

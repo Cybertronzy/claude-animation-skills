@@ -1,17 +1,19 @@
 # Nine eel Shorts: upload text, in posting order
 
-Post one a day, starting the day after the long video goes up. The first two have the strongest hooks.
+Post one every 1 to 2 days, starting the day after the long video goes up. The first two have the strongest hooks.
 
 ## Same for every Short
 
 - YouTube: add the long video under **Related video**. Category Education. Made for kids: No. Altered or AI content: No, because it is clearly a cartoon.
+- Subtitles: video language English, then upload the matching `-captions.srt` file.
 - Instagram and Facebook: turn the AI label on. Use the cover file. Leave the YouTube link out, because links in captions don't open there.
 - Replace the long-video link below once that video is live.
 
 ## 1. He cut open 400 eels for one tiny thing
 
 Video: `student-400.mp4`  
-Cover: `student-400-cover.jpg`
+Cover: `student-400-cover.jpg`  
+Subtitles: `student-400-captions.srt`
 
 **YouTube title**
 
@@ -42,7 +44,8 @@ What's something you gave up on, and what did you do instead?
 ## 2. This leaf is alive. And it's lying.
 
 Video: `leaf-liar.mp4`  
-Cover: `leaf-liar-cover.jpg`
+Cover: `leaf-liar-cover.jpg`  
+Subtitles: `leaf-liar-captions.srt`
 
 **YouTube title**
 
@@ -73,7 +76,8 @@ What animal looks nothing like its baby pictures?
 ## 3. Nobody has ever seen this animal born
 
 Video: `never-born.mp4`  
-Cover: `never-born-cover.jpg`
+Cover: `never-born-cover.jpg`  
+Subtitles: `never-born-captions.srt`
 
 **YouTube title**
 
@@ -104,7 +108,8 @@ What animal do you think is hiding the biggest secret?
 ## 4. This sea has no shore
 
 Video: `no-shore.mp4`  
-Cover: `no-shore-cover.jpg`
+Cover: `no-shore-cover.jpg`  
+Subtitles: `no-shore-captions.srt`
 
 **YouTube title**
 
@@ -135,7 +140,8 @@ Where's the strangest place you've ever been in the water?
 ## 5. Aristotle said this animal grows from mud
 
 Video: `mud-animal.mp4`  
-Cover: `mud-animal-cover.jpg`
+Cover: `mud-animal-cover.jpg`  
+Subtitles: `mud-animal-captions.srt`
 
 **YouTube title**
 
@@ -166,7 +172,8 @@ What's the strangest thing people used to believe?
 ## 6. Scientists tried to follow this eel home
 
 Video: `followed-home.mp4`  
-Cover: `followed-home-cover.jpg`
+Cover: `followed-home-cover.jpg`  
+Subtitles: `followed-home-captions.srt`
 
 **YouTube title**
 
@@ -197,7 +204,8 @@ If you could follow one animal for a year, which one would you pick?
 ## 7. This animal can wait 20 years for one trip
 
 Video: `one-trip.mp4`  
-Cover: `one-trip-cover.jpg`
+Cover: `one-trip-cover.jpg`  
+Subtitles: `one-trip-captions.srt`
 
 **YouTube title**
 
@@ -228,7 +236,8 @@ What's something you waited years for?
 ## 8. How do you find a birthplace in an ocean?
 
 Video: `smaller-baby.mp4`  
-Cover: `smaller-baby-cover.jpg`
+Cover: `smaller-baby-cover.jpg`  
+Subtitles: `smaller-baby-captions.srt`
 
 **YouTube title**
 
@@ -259,7 +268,8 @@ What's the longest you've ever spent looking for something?
 ## 9. Here are 20 baby eels. Now lose 19.
 
 Video: `nineteen-gone.mp4`  
-Cover: `nineteen-gone-cover.jpg`
+Cover: `nineteen-gone-cover.jpg`  
+Subtitles: `nineteen-gone-captions.srt`
 
 **YouTube title**
 

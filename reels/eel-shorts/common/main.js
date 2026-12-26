@@ -10,8 +10,8 @@ const vig = layer('vig', W, H, c => { const g = c.createRadialGradient(540, 900,
 const CHUNKS = (() => { const ph = []; WORDS.forEach((w, i) => { const p = WORDS[i - 1]; if (!p || p.line !== w.line || /[.,?!:;]$/.test(p.w)) ph.push([]); ph[ph.length - 1].push(w); }); const ch = []; ph.forEach(P => { let n = Math.ceil(P.length / 4), G; for (; ; n++) { G = []; for (let k = 0; k < n; k++) G.push(P.slice(Math.round(k * P.length / n), Math.round((k + 1) * P.length / n))); if (n >= P.length || G.every(g => g.map(w => w.w).join(' ').length <= 28)) break; } G.filter(g => g.length).forEach(g => ch.push({ text: g.map(w => w.w).join(' '), s: g[0].s, e: g[g.length - 1].e })); }); ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .3; }); return ch; })();
 const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/\u2019/g, "'").replace(/\.(?!\d)/g, '').replace(/[^\p{L}\p{N}%'. ]/gu, '').replace(/\s+/g, ' ').trim();
 const capHot = w => /[\d%]/.test(w) || (window.PUNCH || []).includes(w), CAP_Y = 1345, CAP_SIZE = 78, CAP_MAXW = 900;
-function drawCaption(ctx, t) {
-  const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return; const words = capText(c.text).split(' ').filter(Boolean); if (!words.length) return;
+function drawCaption(ctx, t, from = 0) {
+  const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c || c.s < from - .01) return; const words = capText(c.text).split(' ').filter(Boolean); if (!words.length) return;
   const sc = .86 + .14 * backOut(clamp((t - c.s) / .1)); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, CAP_Y); ctx.scale(sc, sc);
   let size = CAP_SIZE, ws, gap, total; const ms = () => { ctx.font = `700 ${size}px Poppins`; ws = words.map(w => ctx.measureText(w).width); gap = size * .3; total = ws.reduce((a, b) => a + b, 0) + gap * (words.length - 1); }; ms(); if (total > CAP_MAXW) { size = Math.floor(size * CAP_MAXW / total); ms(); }
   for (const pass of [0, 1]) { let x = -total / 2; words.forEach((w, i) => { text(ctx, w, x + ws[i] / 2, pass ? 0 : 4, size, capHot(w) ? '#FFD166' : '#fff', '#111', pass ? 0 : 17, 'Poppins', 700); x += ws[i] + gap; }); } ctx.restore();
@@ -29,6 +29,6 @@ function renderFrame(f) {
   if (i && inn === 'wave' && t < s.start + .6) { const p = ease((t - s.start) / .6); renderShot(bctx, i - 1, s.start - 1e-3); id(out); const x0 = lerp(-160, W + 160, p), P = () => { out.beginPath(); out.moveTo(W + 400, -20); for (let y = -20; y <= H + 20; y += 30) out.lineTo(x0 + Math.sin(y * .016 + t * 9) * 70 + Math.sin(y * .04) * 20, y); out.lineTo(W + 400, H + 20); out.closePath(); }; out.save(); P(); out.clip(); out.drawImage(buf, 0, 0); out.restore(); P(); out.lineWidth = 46; out.strokeStyle = '#eafcff'; out.stroke(); }
   id(out); out.drawImage(vig, 0, 0); const g = grain[0]; for (let x = 0; x < W; x += 256) for (let y = 0; y < H; y += 256) out.drawImage(g, x, y);
   if (BUG.complete && BUG.naturalWidth) { const w = 300, h = w * BUG.naturalHeight / BUG.naturalWidth; out.globalAlpha = .9; out.drawImage(BUG, W - w - 30, 56, w, h); out.globalAlpha = 1; }
-  hookTitle(out, t); if (!window.NOCAP) drawCaption(out, t);
+  hookTitle(out, t); if (!window.NOCAP) drawCaption(out, t, window.HOOK ? (HOOK.cap || HOOK.until) : 0); // no captions while the hook title is up: one thing to read at a time
 }
 window.renderFrame = renderFrame; window.TOTAL_FRAMES = TOTAL_FRAMES; window.DUR = DUR; window.grab = (q = .93) => canvas.toDataURL('image/jpeg', q);
