@@ -1,0 +1,1192 @@
+{
+ "notes": {
+  "checked": "2026-12-26, YouTube signed out, desktop browser",
+  "key_finding": "Noctrill (675 subscribers, 19 videos) got 147K in 13 days and 185K in 8 days with cartoon 'It's [year], and you've caught [strange outbreak]' films of 10-11 minutes. Its recent made-up horror videos listed got 681 to 2.6K. Its next two in the same format had 11K (1801 shaking mania, 3 days) and 8.1K (1732 vampire plague, 1 day). InfoDoc (1.47K subscribers, 10 videos) got 383K on Natwarlal and 423K on Satoshi while its other 8 videos got 97 to 5.7K.",
+  "limits": [
+   "Shorts results do not show the channel name, so channel size is unknown for almost all Shorts; 'small' is an assumption.",
+   "Only Noctrill and InfoDoc subscriber counts were checked. Other channels 'look small' by name and views.",
+   "Views may include paid promotion; not visible from outside.",
+   "One search phrase per topic, mostly first results page; the this-month filter was used only for the dancing plague (it failed to load for the hedge). Counts of copies are approximate.",
+   "Many Shorts sit at 1.0K-1.4K whatever the topic. That looks like a normal first push by YouTube (inference), so 1.2K is not evidence of demand.",
+   "Demand and crowding labels and the ranking are judgement.",
+   "Facts checked for the top 6, cobra and Hanoi only; several through encyclopedia pages."
+  ]
+ },
+ "topics": [
+  {
+   "rank": 1,
+   "topic": "Tanganyika laughter epidemic 1962",
+   "demand": "high (rests mostly on one small channel)",
+   "crowding": "high in Shorts, low in long",
+   "crowding_note": "About 10 near-identical Shorts from the last 2 weeks, most under 300 views; only 2 recent long videos seen.",
+   "best_long": {
+    "kind": "long",
+    "views": "523K",
+    "age": "17y",
+    "channel": "banyon",
+    "title": "Tanzanian Laughter Epidemic - Clip from Laughology (2 min clip)",
+    "url": "https://www.youtube.com/watch?v=ms7MpUNvAK0"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "133K",
+    "age": "1y",
+    "channel": "not shown on results page",
+    "title": "The Mysterious 1962 Laughter Epidemic",
+    "url": "https://www.youtube.com/shorts/AF2RAU5wf0U"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "185K",
+     "age": "8d",
+     "channel": "Noctrill (675 subs, seen)",
+     "title": "It's 1962, and You've Caught the Laughter Epidemic... But Why?",
+     "url": "https://www.youtube.com/watch?v=_qf5AVc5AJQ"
+    },
+    {
+     "kind": "long",
+     "views": "522",
+     "age": "3w",
+     "channel": "Back From Oblivion",
+     "title": "95 Schoolgirls Couldn't Stop Laughing",
+     "url": "https://www.youtube.com/watch?v=MqicRJ97Fa8"
+    },
+    {
+     "kind": "short",
+     "views": "3K",
+     "age": "13d",
+     "channel": "not shown on results page",
+     "title": "The Tanganyika Laughter Epidemic: When an Entire School...",
+     "url": "https://www.youtube.com/shorts/4TB8r8VFXVs"
+    },
+    {
+     "kind": "short",
+     "views": "2.7K",
+     "age": "2w",
+     "channel": "not shown on results page",
+     "title": "The Laughter Epidemic (Tanganyika, 1962)",
+     "url": "https://www.youtube.com/shorts/5jLKphPp5yI"
+    },
+    {
+     "kind": "short",
+     "views": "30",
+     "age": "1d",
+     "channel": "not shown on results page",
+     "title": "...14 Schools Closed",
+     "url": "https://www.youtube.com/shorts/3Ryobnex1xg"
+    }
+   ],
+   "verdict": "Best small-channel long result found. A school setting that viewers can picture. Needs its own angle: Noctrill did it 8 days ago.",
+   "facts": {
+    "solid": "School at Kashasha, began 30 Jan 1962 with 3 pupils; 95 of 159 pupils in the first phase; school closed 18 March.",
+    "warning": "Do not say people laughed non-stop for months: Hempelmann calls that physiologically impossible. It came in short bouts with crying, running and agitation, and it was distress, not fun. '1,000 people' and '14 schools' are second-hand totals.",
+    "source": "Hempelmann 2007 (linguistics of humour journal paper), https://argia.eus/fitxategiak/ckfinder/files/Hempelmann2007.pdf"
+   }
+  },
+  {
+   "rank": 2,
+   "topic": "Lake Peigneur, the lake that drained into a salt mine",
+   "demand": "high",
+   "crowding": "low to medium",
+   "crowding_note": "Only a handful of recent copies on the first page, and they did better than copies of other topics. Results page was shorter than the others.",
+   "best_long": {
+    "kind": "long",
+    "views": "6.8M",
+    "age": "4y",
+    "channel": "Dark Records",
+    "title": "The Lake Peigneur Giant Sinkhole Disaster 1980",
+    "url": "https://www.youtube.com/watch?v=PcWRO2pyLA8"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "19M",
+    "age": "1y",
+    "channel": "not shown on results page",
+    "title": "The haunting story of Lake Peigneur",
+    "url": "https://www.youtube.com/shorts/Bs_KynRvAk0"
+   },
+   "recent": [
+    {
+     "kind": "short",
+     "views": "24K",
+     "age": "3w",
+     "channel": "not shown on results page",
+     "title": "A Whole LAKE Got Swallowed By The Earth",
+     "url": "https://www.youtube.com/shorts/7QScvIQ789I"
+    },
+    {
+     "kind": "short",
+     "views": "23K",
+     "age": "3w",
+     "channel": "not shown on results page",
+     "title": "This Lake Drained Down a Single Drill Hole",
+     "url": "https://www.youtube.com/shorts/HifCYcUyU8A"
+    },
+    {
+     "kind": "long",
+     "views": "318",
+     "age": "3mo",
+     "channel": "Brightloom Studio",
+     "title": "The Day a Lake Vanished Into a Salt Mine",
+     "url": "https://www.youtube.com/watch?v=nihxMON1Vh0"
+    }
+   ],
+   "verdict": "Best match for cartoon visuals: dated, named, absurd chain of consequences. Weak spot: the one small long video seen got only 318, so Shorts evidence is stronger than long evidence.",
+   "facts": {
+    "solid": "20 Nov 1980: a Texaco drill pierced a salt mine under the lake; whirlpool took barges and over 65 acres of shore; canal ran backwards and formed a waterfall of about 150 ft.",
+    "warning": "Who was to blame was argued: Texaco blamed secret mine maps, Diamond blamed a positioning error. 64 Parishes says Texaco was found at fault. It does not state 'no deaths' or '55 miners escaped' - check those against the federal mine report before narrating. Do not say the lake is gone; it refilled as salt water (check).",
+    "source": "64 Parishes (Louisiana encyclopedia), https://64parishes.org/entry/lake-peigneur-drilling-accident"
+   }
+  },
+  {
+   "rank": 3,
+   "topic": "Dancing plague of 1518",
+   "demand": "high, and hot right now",
+   "crowding": "very high",
+   "crowding_note": "At least 15 near-identical Shorts posted within 1-2 days; most have 5 to 1.2K views. A few in the last week broke out.",
+   "best_long": {
+    "kind": "long",
+    "views": "2.6M",
+    "age": "5y",
+    "channel": "Bailey Sarian",
+    "title": "People Danced Until They LITERALLY Died?!",
+    "url": "https://www.youtube.com/watch?v=UiXtQK_Uk-8"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "25M",
+    "age": "2y",
+    "channel": "not shown on results page",
+    "title": "The Dancing Plague Of 1518",
+    "url": "https://www.youtube.com/shorts/0AV2_VLY7I8"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "147K",
+     "age": "13d",
+     "channel": "Noctrill (675 subs, seen)",
+     "title": "It's 1518, and You've Caught the Dancing Plague... But Why?",
+     "url": "https://www.youtube.com/watch?v=Cz2H9OR6GOA"
+    },
+    {
+     "kind": "short",
+     "views": "838K",
+     "age": "7d",
+     "channel": "not shown on results page",
+     "title": "the cure for this plague made it so much worse",
+     "url": "https://www.youtube.com/shorts/LUrD97iwMn0"
+    },
+    {
+     "kind": "short",
+     "views": "171K",
+     "age": "7d",
+     "channel": "not shown on results page",
+     "title": "She started dancing in 1518... and 400 people couldn't stop",
+     "url": "https://www.youtube.com/shorts/ugkKWngopVk"
+    },
+    {
+     "kind": "short",
+     "views": "54K",
+     "age": "5d",
+     "channel": "not shown on results page",
+     "title": "The Plague That Made People Dance To Death",
+     "url": "https://www.youtube.com/shorts/QtT5LTAgMLc"
+    },
+    {
+     "kind": "short",
+     "views": "28",
+     "age": "36 min",
+     "channel": "not shown on results page",
+     "title": "They Danced Until They Collapsed",
+     "url": "https://www.youtube.com/shorts/v9S4tPOJEYg"
+    }
+   ],
+   "verdict": "Proven appetite but the most copied topic here. Only worth it with a clear angle such as the city hiring musicians as the cure.",
+   "facts": {
+    "solid": "Strasbourg, July to September 1518; the council first provided halls and musicians, then banned public dancing and music.",
+    "warning": "Deaths are disputed: Strasbourg city sources do not mention any; '15 a day' comes from later accounts. Dancer counts range 50 to 400. Ergot poisoning is one theory that historian John Waller rejects.",
+    "source": "Waller's Lancet article and Pennant-Rea (Public Domain Review), both read through https://en.wikipedia.org/wiki/Dancing_plague_of_1518 ; https://publicdomainreview.org/essay/the-dancing-plague-of-1518/ (found, not opened)"
+   }
+  },
+  {
+   "rank": 4,
+   "topic": "Great Hedge of India",
+   "demand": "medium to high",
+   "crowding": "high in Shorts, low in English long",
+   "crowding_note": "About 14 recent Shorts, mostly 100 to 1.9K views; the only recent small long seen is a Hindi one.",
+   "best_long": {
+    "kind": "long",
+    "views": "609K",
+    "age": "1y",
+    "channel": "Thoughty2",
+    "title": "There's a 2,500 Mile Hedge in India and Nobody Told You",
+    "url": "https://www.youtube.com/watch?v=bONcN8DV4js"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "214K",
+    "age": "5mo",
+    "channel": "not shown on results page",
+    "title": "The Great Hedge of India - The Wall History Forgot",
+    "url": "https://www.youtube.com/shorts/A4-81Lbs8Zk"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "280",
+     "age": "3w",
+     "channel": "Documantery Hub India",
+     "title": "The Great Hedge of India: 4,030 KM Salt Wall",
+     "url": "https://www.youtube.com/watch?v=GsvHrCrS1p4"
+    },
+    {
+     "kind": "short",
+     "views": "4.3K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "Great Hedge of India: Namak Ke Liye Kaanton Ki Deewar?",
+     "url": "https://www.youtube.com/shorts/8qh2Dkd356U"
+    },
+    {
+     "kind": "short",
+     "views": "1.9K",
+     "age": "11d",
+     "channel": "not shown on results page",
+     "title": "The Great Hedge of India Was Real",
+     "url": "https://www.youtube.com/shorts/p49rEblEIQA"
+    },
+    {
+     "kind": "short",
+     "views": "1.3K",
+     "age": "3d",
+     "channel": "not shown on results page",
+     "title": "Why Did the British Build a 4,000 KM Thorn Hedge In India?",
+     "url": "https://www.youtube.com/shorts/bL9mQ3Xuv-8"
+    },
+    {
+     "kind": "short",
+     "views": "102",
+     "age": "5d",
+     "channel": "not shown on results page",
+     "title": "The 2,500-Mile Wall Built to Tax Salt",
+     "url": "https://www.youtube.com/shorts/ETy0l9vZ7jQ"
+    }
+   ],
+   "verdict": "Best India plus worldwide fit with solid facts. An apparently mid-size Telugu channel (Alchemist Talks, size not checked) got 373K a year ago. No recent small breakout seen.",
+   "facts": {
+    "solid": "DOCUMENTED. Real British customs barrier against salt smuggling, abandoned 1 April 1879. Moxham found remains in the 1990s.",
+    "warning": "Common error: the customs LINE was about 2,500 miles (4,030 km); the hedge was shorter. Halsey's 1878 report gave more than 1,100 miles of hedge, and only part (662 km) was rated good or perfect live hedge. Never say '4,000 km hedge'.",
+    "source": "Atlas Obscura on Roy Moxham's research, https://www.atlasobscura.com/articles/colonial-india-british-hedge-salt-tax ; https://en.wikipedia.org/wiki/Inland_Customs_Line"
+   }
+  },
+  {
+   "rank": 5,
+   "topic": "EXTRA: Monkey Man of Delhi, 2001",
+   "demand": "high in Hindi, unproven in English",
+   "crowding": "medium",
+   "crowding_note": "About 14 Shorts in 2-3 months, mostly 15 to 2.4K views; best 8K.",
+   "best_long": {
+    "kind": "long",
+    "views": "15M",
+    "age": "4y",
+    "channel": "Dhruv Rathee",
+    "title": "Monkey Man Mystery of Delhi",
+    "url": "https://www.youtube.com/watch?v=ZuKJpVNUHGg"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "8K",
+    "age": "3w",
+    "channel": "Wizloop Studios (named in title)",
+    "title": "Monkey Man of Delhi- May,2001",
+    "url": "https://www.youtube.com/shorts/bmdZcof7owE"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "739",
+     "age": "2w",
+     "channel": "Unique Documentary",
+     "title": "The Monkey Man of Delhi: The Most Terrifying Mystery of 2001!",
+     "url": "https://www.youtube.com/watch?v=XD1XOFUmcCI"
+    },
+    {
+     "kind": "long",
+     "views": "2.3K",
+     "age": "2mo",
+     "channel": "Scaryhood (verified)",
+     "title": "Monkey Man: Delhi 2001 Ki Woh Khaufnaak Raatein",
+     "url": "https://www.youtube.com/watch?v=wylnr93Mkik"
+    },
+    {
+     "kind": "short",
+     "views": "2.4K",
+     "age": "2mo",
+     "channel": "not shown on results page",
+     "title": "The Fear of the Half-Monkey, Half-Human",
+     "url": "https://www.youtube.com/shorts/RNefqSmI-PE"
+    },
+    {
+     "kind": "short",
+     "views": "1.4K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "Something Has Your Ankle",
+     "url": "https://www.youtube.com/shorts/N3xNXZQLESs"
+    },
+    {
+     "kind": "short",
+     "views": "15",
+     "age": "7d",
+     "channel": "not shown on results page",
+     "title": "Monkey-Man of Delhi: The 2001 Panic",
+     "url": "https://www.youtube.com/shorts/2HrKybMku_0"
+    }
+   ],
+   "verdict": "Same 'a crowd catches a strange fear' shape as topics 1 and 3, but Indian and within living memory. A sister story, Muh Nochwa (2002), got 782K in 2 weeks on a verified channel (Open Letter).",
+   "facts": {
+    "solid": "A medical board examined victims in East Delhi, May 2001; injuries looked accidental, most incidents were at night during power cuts.",
+    "warning": "Treat as mass panic, not a creature. Published abstract gives no victim total, so '367 attacks' and deaths need a police or news source.",
+    "source": "Indian Journal of Medical Sciences 2003;57(8):355-60, https://pesquisa.bvsalud.org/gim/resource/en/sea-67288"
+   }
+  },
+  {
+   "rank": 6,
+   "topic": "EXTRA: Natwarlal, the man said to have sold the Taj Mahal",
+   "demand": "high in India (Hindi)",
+   "crowding": "medium",
+   "crowding_note": "Few recent copies on the first page and several did well.",
+   "best_long": {
+    "kind": "long",
+    "views": "1.8M",
+    "age": "1y",
+    "channel": "Mighty Monk",
+    "title": "Natwarlal: The Biggest Thug of the Century",
+    "url": "https://www.youtube.com/watch?v=Eb35cr00agU"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "581K",
+    "age": "3mo",
+    "channel": "not shown on results page",
+    "title": "The Man Who Sold the Taj Mahal, Red Fort & Parliament",
+    "url": "https://www.youtube.com/shorts/i2VwgN8rvmk"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "383K",
+     "age": "3w",
+     "channel": "InfoDoc (1.47K subs, seen)",
+     "title": "Natwarlal: The Man Who Sold the Taj Mahal Three Times",
+     "url": "https://www.youtube.com/watch?v=CtN0l4SYFKU"
+    },
+    {
+     "kind": "long",
+     "views": "5.1K",
+     "age": "9d",
+     "channel": "DocInfo",
+     "title": "Natwarlal: The Man Who Sold the Taj Mahal 3 Times?",
+     "url": "https://www.youtube.com/watch?v=Vj26umpVKW8"
+    },
+    {
+     "kind": "short",
+     "views": "4.4K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "The Man Who 'Sold' the Taj Mahal... 3 Times?!",
+     "url": "https://www.youtube.com/shorts/bxZNtCT3oi4"
+    },
+    {
+     "kind": "short",
+     "views": "3.2K",
+     "age": "4d",
+     "channel": "not shown on results page",
+     "title": "The Man Who Sold the Taj Mahal 3 Times!",
+     "url": "https://www.youtube.com/shorts/2IhvLSSC3LI"
+    },
+    {
+     "kind": "short",
+     "views": "669",
+     "age": "6d",
+     "channel": "not shown on results page",
+     "title": "Natwarlal, the Conman Who 'Sold' the Taj Mahal",
+     "url": "https://www.youtube.com/shorts/7gdYileoQ1k"
+    }
+   ],
+   "verdict": "Strongest recent small-channel number of all, but the headline claim is legend. Usable only as 'did he really?'. Successful versions are 22-24 minutes and appear to be Hindi.",
+   "facts": {
+    "solid": "A real convicted con man; vanished 24 June 1996 at New Delhi station while in custody.",
+    "warning": "Selling the Taj Mahal is unproven: no court record cited. Even his death date is disputed (1996 or 2009).",
+    "source": "https://en.wikipedia.org/wiki/Natwarlal (citing India Today 1987, Hindustan Times 2009)"
+   }
+  },
+  {
+   "rank": 7,
+   "topic": "Robert Fortune stealing tea from China",
+   "demand": "medium",
+   "crowding": "high",
+   "crowding_note": "About 12 Shorts in 2 months, mostly 9 to 1.4K views; one broke out.",
+   "best_long": {
+    "kind": "long",
+    "views": "105K",
+    "age": "2y",
+    "channel": "SLICE Full Doc",
+    "title": "Robert Fortune on How Tea Was Stolen From the Chinese",
+    "url": "https://www.youtube.com/watch?v=YbqtP-lH734"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "104K",
+    "age": "1mo",
+    "channel": "not shown on results page",
+    "title": "The Spy Who Stole Tea From China",
+    "url": "https://www.youtube.com/shorts/oq-5z8qTm_E"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "12",
+     "age": "1d",
+     "channel": "Tea & Table Stories",
+     "title": "#01 The Tea Spy",
+     "url": "https://www.youtube.com/watch?v=16RAKN2min8"
+    },
+    {
+     "kind": "short",
+     "views": "1.4K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "He Stole China's Tea Secrets",
+     "url": "https://www.youtube.com/shorts/dmREEh6PKew"
+    },
+    {
+     "kind": "short",
+     "views": "1.2K",
+     "age": "11d",
+     "channel": "not shown on results page",
+     "title": "A Scottish Botanist Disguised Himself",
+     "url": "https://www.youtube.com/shorts/jBtVtAn0oUc"
+    },
+    {
+     "kind": "short",
+     "views": "25",
+     "age": "3d",
+     "channel": "not shown on results page",
+     "title": "The Botanist Who Stole Tea From China",
+     "url": "https://www.youtube.com/shorts/p5Zsv16FzgU"
+    }
+   ],
+   "verdict": "India link and tea are good; long-form demand looks thin.",
+   "facts": null
+  },
+  {
+   "rank": 8,
+   "topic": "London Beer Flood 1814",
+   "demand": "medium to high",
+   "crowding": "high",
+   "crowding_note": "About 10 recent Shorts, mostly 33 to 2.7K views; small long versions fail.",
+   "best_long": {
+    "kind": "long",
+    "views": "703K",
+    "age": "6y",
+    "channel": "Simple History",
+    "title": "The London Beer Flood of 1814",
+    "url": "https://www.youtube.com/watch?v=96OMuA65goo"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "8.3M",
+    "age": "1y",
+    "channel": "not shown on results page",
+    "title": "The London Beer Flood",
+    "url": "https://www.youtube.com/shorts/PHTrMqEnFXc"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "153",
+     "age": "2mo",
+     "channel": "THE UNFAMILIAR PAST",
+     "title": "The London Beer Flood: When Beer Killed",
+     "url": "https://www.youtube.com/watch?v=OhwdmTOZAak"
+    },
+    {
+     "kind": "long",
+     "views": "67",
+     "age": "2mo",
+     "channel": "Deranged History",
+     "title": "When a Brewery Exploded",
+     "url": "https://www.youtube.com/watch?v=7Bj-TW8ghpw"
+    },
+    {
+     "kind": "short",
+     "views": "2.7K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "The London Beer Flood of 1814",
+     "url": "https://www.youtube.com/shorts/oAAlNTAHyxc"
+    },
+    {
+     "kind": "short",
+     "views": "4.3M",
+     "age": "3mo",
+     "channel": "not shown on results page",
+     "title": "When a BEER TSUNAMI destroyed London",
+     "url": "https://www.youtube.com/shorts/xD4pNo3VbSI"
+    },
+    {
+     "kind": "short",
+     "views": "33",
+     "age": "2mo",
+     "channel": "not shown on results page",
+     "title": "...Killed 8 and Got a Tax Refund",
+     "url": "https://www.youtube.com/shorts/XaqOYJRkqfg"
+    }
+   ],
+   "verdict": "Works as a Short. Verified channel thehistorysquad got 85K in 2 months on long.",
+   "facts": null
+  },
+  {
+   "rank": 9,
+   "topic": "People who slept in two shifts",
+   "demand": "medium",
+   "crowding": "medium to high",
+   "crowding_note": "Small copies almost all fail.",
+   "best_long": {
+    "kind": "long",
+    "views": "494K",
+    "age": "1y",
+    "channel": "History and Coffee",
+    "title": "Medieval Nights: The Lost Tradition of Two Sleeps",
+    "url": "https://www.youtube.com/watch?v=x1Q4tYhLRvA"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "4.3M",
+    "age": "9mo",
+    "channel": "History by Mae",
+    "title": "Medieval people practiced biphasic sleep!",
+    "url": "https://www.youtube.com/shorts/IdpnFPdPs_I"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "12",
+     "age": "1mo",
+     "channel": "Extra Old Humans",
+     "title": "Why Medieval People Slept Twice a Night (7:42)",
+     "url": "https://www.youtube.com/watch?v=1RrFkrcW-UU"
+    },
+    {
+     "kind": "long",
+     "views": "104",
+     "age": "4d",
+     "channel": "The Sleep History",
+     "title": "Why Medieval People Slept Twice a Night",
+     "url": "https://www.youtube.com/watch?v=mQzrY7RSXJ8"
+    },
+    {
+     "kind": "short",
+     "views": "3.9K",
+     "age": "2mo",
+     "channel": "AgoTew",
+     "title": "Medieval People Slept Twice a Night",
+     "url": "https://www.youtube.com/shorts/P9a1yYLCaE4"
+    },
+    {
+     "kind": "short",
+     "views": "1.3K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "Medieval People Slept Twice Every Night",
+     "url": "https://www.youtube.com/shorts/AyJY9gUauhk"
+    },
+    {
+     "kind": "short",
+     "views": "17",
+     "age": "9d",
+     "channel": "Charles Draw-In",
+     "title": "Medieval People Slept Twice a Night. Here's Why",
+     "url": "https://www.youtube.com/shorts/eWRXtTph880"
+    }
+   ],
+   "verdict": "Very relatable, but the same length and format as ours got 12 views. How universal it was is debated among researchers (from background knowledge, not checked today).",
+   "facts": null
+  },
+  {
+   "rank": 10,
+   "topic": "Cobra effect in Delhi",
+   "demand": "medium to high",
+   "crowding": "very high",
+   "crowding_note": "About 14 recent Shorts, mostly 11 to 1.3K views.",
+   "best_long": {
+    "kind": "long",
+    "views": "974K",
+    "age": "3mo",
+    "channel": "Venkatesh Ramakrishnan",
+    "title": "The British Paid People to Kill Cobras: Why? (3:13)",
+    "url": "https://www.youtube.com/watch?v=mTWLfFh5NC4"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "152K",
+    "age": "8mo",
+    "channel": "not shown on results page",
+    "title": "Cobra Effect: When Delhi become dangerous",
+    "url": "https://www.youtube.com/shorts/wYg_4Jpq1DQ"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "191",
+     "age": "3mo",
+     "channel": "Economic Fails",
+     "title": "The Delhi Cobra Disaster (7:53)",
+     "url": "https://www.youtube.com/watch?v=EwtU3AwIfik"
+    },
+    {
+     "kind": "short",
+     "views": "1.3K",
+     "age": "12d",
+     "channel": "not shown on results page",
+     "title": "The Cobra Effect: The Legend of Delhi's Snake Bounty",
+     "url": "https://www.youtube.com/shorts/Anc4u9ClA6Q"
+    },
+    {
+     "kind": "short",
+     "views": "1.2K",
+     "age": "3w",
+     "channel": "not shown on results page",
+     "title": "When Delhi Paid for Dead Snakes",
+     "url": "https://www.youtube.com/shorts/O9VhQOYuDu8"
+    },
+    {
+     "kind": "short",
+     "views": "312",
+     "age": "2w",
+     "channel": "not shown on results page",
+     "title": "Delhi's Bounty Backfired",
+     "url": "https://www.youtube.com/shorts/9gBBY7n76P4"
+    },
+    {
+     "kind": "short",
+     "views": "11",
+     "age": "12d",
+     "channel": "not shown on results page",
+     "title": "The Cobra Effect (Delhi)",
+     "url": "https://www.youtube.com/shorts/Q46snayrO_k"
+    }
+   ],
+   "verdict": "Skip as a true story.",
+   "facts": {
+    "solid": "The term was coined by economist Horst Siebert in 2001.",
+    "warning": "SHAKY. No contemporary record of cobra breeding for bounty has been found; described as a historically dubious anecdote.",
+    "source": "https://www.wikiwand.com/en/articles/Cobra_effect (citing a 2025 Friends of Snakes Society investigation; original not opened)"
+   }
+  },
+  {
+   "rank": 11,
+   "topic": "EXTRA: Hanoi rat-tail bounty, 1902",
+   "demand": "low to medium",
+   "crowding": "high and rising",
+   "crowding_note": "About 14 Shorts in 2 months, half of them under 200 views; one small long got 14.",
+   "best_long": null,
+   "best_short": {
+    "kind": "short",
+    "views": "2.8K",
+    "age": "8h",
+    "channel": "not shown on results page",
+    "title": "The Rat Bounty That Backfired",
+    "url": "https://www.youtube.com/shorts/v2s-tzQQnAw"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "14",
+     "age": "1mo",
+     "channel": "Lantern Casebook",
+     "title": "Great Hanoi Rat Hunt, 1902",
+     "url": "https://www.youtube.com/watch?v=3PW4rpte0LU"
+    },
+    {
+     "kind": "short",
+     "views": "1.7K",
+     "age": "3w",
+     "channel": "not shown on results page",
+     "title": "The Rat Tail Bounty That Backfired",
+     "url": "https://www.youtube.com/shorts/VH624YnlnYs"
+    },
+    {
+     "kind": "short",
+     "views": "1.4K",
+     "age": "2d",
+     "channel": "not shown on results page",
+     "title": "France paid for rat tails, so people let the rats go",
+     "url": "https://www.youtube.com/shorts/UKoQt3vEY2w"
+    },
+    {
+     "kind": "short",
+     "views": "31",
+     "age": "2w",
+     "channel": "not shown on results page",
+     "title": "The Great Hanoi Rat Massacre",
+     "url": "https://www.youtube.com/shorts/hAkq9pYinI4"
+    }
+   ],
+   "verdict": "The honest replacement for the cobra story, but demand is not shown.",
+   "facts": {
+    "solid": "Archive dossier of daily kill counts, over 20,000 in one day; bounty paid per tail; tailless rats and rat farms reported.",
+    "warning": "Better documented than the cobra story; the 55 million total is weak.",
+    "source": "Historian Michael Vann interview, https://worldhistoryconnected.press.uillinois.edu/15.2/vann_interview.html"
+   }
+  },
+  {
+   "rank": 12,
+   "topic": "Centralia, the town burning underground",
+   "demand": "high for big channels",
+   "crowding": "very high",
+   "crowding_note": "About 15 Shorts in under a week, nearly all under 350 views.",
+   "best_long": {
+    "kind": "long",
+    "views": "4.3M",
+    "age": "4y",
+    "channel": "Part-Time Explorer",
+    "title": "CENTRALIA, PA - America's Burning Ghost Town",
+    "url": "https://www.youtube.com/watch?v=Qj5LjacccJ0"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "1.2K",
+    "age": "5d",
+    "channel": "not shown on results page",
+    "title": "An Entire Town Is Still Burning Underground",
+    "url": "https://www.youtube.com/shorts/3x_85NJD5Hs"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "264K",
+     "age": "1mo",
+     "channel": "America With Amy and Wade Harrison's Fatal Adventures (size not checked)",
+     "title": "Engineers Lowered a Camera Into the Fire Under Centralia",
+     "url": "https://www.youtube.com/watch?v=hVYZCjcfw1g"
+    },
+    {
+     "kind": "short",
+     "views": "321",
+     "age": "5d",
+     "channel": "not shown on results page",
+     "title": "This US Town Has Been Burning Underground Since 1962",
+     "url": "https://www.youtube.com/shorts/5u_O3ST6I_4"
+    },
+    {
+     "kind": "short",
+     "views": "302",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "The Town With a Coal Fire Burning Underground",
+     "url": "https://www.youtube.com/shorts/wFl-Db73GUE"
+    },
+    {
+     "kind": "short",
+     "views": "144",
+     "age": "12h",
+     "channel": "not shown on results page",
+     "title": "This Town Has Been Burning Underground for 60 Years",
+     "url": "https://www.youtube.com/shorts/QtfrLkHJfxw"
+    },
+    {
+     "kind": "short",
+     "views": "4",
+     "age": "1d",
+     "channel": "not shown on results page",
+     "title": "Centralia, Pennsylvania",
+     "url": "https://www.youtube.com/shorts/BiBppBGcBG4"
+    }
+   ],
+   "verdict": "Small copies fail clearly. Skip.",
+   "facts": null
+  },
+  {
+   "rank": 13,
+   "topic": "Victor Lustig selling the Eiffel Tower",
+   "demand": "medium",
+   "crowding": "medium",
+   "crowding_note": "5 recent Shorts seen, all stuck at 1.1K to 1.3K.",
+   "best_long": {
+    "kind": "long",
+    "views": "1.3M",
+    "age": "3y",
+    "channel": "MagnatesMedia",
+    "title": "The Scammer Who Sold The Eiffel Tower (Twice)",
+    "url": "https://www.youtube.com/watch?v=Fe2iQ1f-IYE"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "1.3K",
+    "age": "15h",
+    "channel": "not shown on results page",
+    "title": "He Sold the Eiffel Tower... TWICE",
+    "url": "https://www.youtube.com/shorts/uo5d7Eg2r20"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "61",
+     "age": "3w",
+     "channel": "Rule Orbit",
+     "title": "The Man Who Sold the Eiffel Tower (Twice)",
+     "url": "https://www.youtube.com/watch?v=Guus3DBbee0"
+    },
+    {
+     "kind": "short",
+     "views": "1.2K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "How Victor Lustig Sold the Eiffel Tower",
+     "url": "https://www.youtube.com/shorts/o8B3eZCcNXw"
+    },
+    {
+     "kind": "short",
+     "views": "1.2K",
+     "age": "6d",
+     "channel": "not shown on results page",
+     "title": "The Man Who Sold the Eiffel Tower-Twice",
+     "url": "https://www.youtube.com/shorts/MiOy-NQA-bA"
+    }
+   ],
+   "verdict": "Natwarlal shows stronger demand for this audience.",
+   "facts": null
+  },
+  {
+   "rank": 14,
+   "topic": "Kalachi, the sleeping village",
+   "demand": "low to medium now",
+   "crowding": "high",
+   "crowding_note": "Many recent copies, most under 100; four long ones got 0 to 71.",
+   "best_long": {
+    "kind": "long",
+    "views": "4M",
+    "age": "7y",
+    "channel": "BRIGHT SIDE",
+    "title": "A Mysterious Village Where Everyone Sleeps for Days",
+    "url": "https://www.youtube.com/watch?v=E16I-h-s_Ic"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "19K",
+    "age": "2y",
+    "channel": "not shown on results page",
+    "title": "sleeping village of Kazakhstan",
+    "url": "https://www.youtube.com/shorts/onTDNv_zBu8"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "71",
+     "age": "8d",
+     "channel": "RayanClips",
+     "title": "People in This Village Fell Asleep for Days. Even the Cat. (6:11)",
+     "url": "https://www.youtube.com/watch?v=0hg1D5lb5S8"
+    },
+    {
+     "kind": "long",
+     "views": "35",
+     "age": "2w",
+     "channel": "Abyan Sami",
+     "title": "The Sleeping Village of Kalachi",
+     "url": "https://www.youtube.com/watch?v=O1VhXu29dbM"
+    },
+    {
+     "kind": "long",
+     "views": "13",
+     "age": "8d",
+     "channel": "SPHINX BINU",
+     "title": "The Village That Fell Asleep",
+     "url": "https://www.youtube.com/watch?v=_ehA-HHsaUI"
+    },
+    {
+     "kind": "long",
+     "views": "0",
+     "age": "4d",
+     "channel": "History Reader",
+     "title": "The Village That Fell Asleep for Days",
+     "url": "https://www.youtube.com/watch?v=rduBD3bxvow"
+    },
+    {
+     "kind": "short",
+     "views": "1.2K",
+     "age": "3d",
+     "channel": "not shown on results page",
+     "title": "This Village Fell Asleep While WALKING",
+     "url": "https://www.youtube.com/shorts/SmGegrOB4rs"
+    }
+   ],
+   "verdict": "Famous mystery, failing retellings. Skip.",
+   "facts": null
+  },
+  {
+   "rank": 15,
+   "topic": "Erfurt latrine disaster 1184",
+   "demand": "low for small channels",
+   "crowding": "very high",
+   "crowding_note": "About 14 recent Shorts, mostly 1 to 320 views; five small long ones got 1 to 122.",
+   "best_long": {
+    "kind": "long",
+    "views": "824K",
+    "age": "5y",
+    "channel": "Extra History",
+    "title": "The Erfurt Latrine Disaster - A Meeting From Hell",
+    "url": "https://www.youtube.com/watch?v=wPjg-pDbVzY"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "1.1K",
+    "age": "1mo",
+    "channel": "not shown on results page",
+    "title": "The Erfurt Latrine Disaster of 1184",
+    "url": "https://www.youtube.com/shorts/mPwhF86lDv8"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "122",
+     "age": "2w",
+     "channel": "The Unseen History",
+     "title": "The Most Disgusting Disaster in Medieval History",
+     "url": "https://www.youtube.com/watch?v=u1RVIrbKGvs"
+    },
+    {
+     "kind": "long",
+     "views": "10",
+     "age": "2mo",
+     "channel": "The Unwritten Past",
+     "title": "When 60 Nobles Drowned in a Toilet",
+     "url": "https://www.youtube.com/watch?v=No9aAs9Txgw"
+    },
+    {
+     "kind": "long",
+     "views": "2",
+     "age": "4d",
+     "channel": "History Decrypted",
+     "title": "When 60 Nobles Fell Into a Cesspit",
+     "url": "https://www.youtube.com/watch?v=jmxQbDTb1tU"
+    },
+    {
+     "kind": "short",
+     "views": "318",
+     "age": "3w",
+     "channel": "not shown on results page",
+     "title": "The Erfurt Latrine Disaster!",
+     "url": "https://www.youtube.com/shorts/HT_hecIGnSg"
+    },
+    {
+     "kind": "short",
+     "views": "11",
+     "age": "1d",
+     "channel": "not shown on results page",
+     "title": "History's Worst Royal Assembly",
+     "url": "https://www.youtube.com/shorts/_rhoLhggDdo"
+    }
+   ],
+   "verdict": "Skip.",
+   "facts": null
+  },
+  {
+   "rank": 16,
+   "topic": "Knocker-uppers",
+   "demand": "low now",
+   "crowding": "very high",
+   "crowding_note": "About 15 recent Shorts, half under 90 views; four small long ones got 4 to 27.",
+   "best_long": {
+    "kind": "long",
+    "views": "2M",
+    "age": "8y",
+    "channel": "Great Big Story",
+    "title": "Before Alarm Clocks, There Were 'Knocker-Uppers'",
+    "url": "https://www.youtube.com/watch?v=TZGNf6zIO-8"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "1.4K",
+    "age": "4w",
+    "channel": "not shown on results page",
+    "title": "The Job Before Alarm Clocks",
+    "url": "https://www.youtube.com/shorts/ajIDsRWxezQ"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "27",
+     "age": "1mo",
+     "channel": "Shifts Of The Past",
+     "title": "The Knocker-Upper: The Job That Alarm Clocks Killed",
+     "url": "https://www.youtube.com/watch?v=tsm2Bwgyb4Y"
+    },
+    {
+     "kind": "long",
+     "views": "24",
+     "age": "9d",
+     "channel": "Before It Existed",
+     "title": "Knocker Uppers",
+     "url": "https://www.youtube.com/watch?v=7fAVDx00AWA"
+    },
+    {
+     "kind": "long",
+     "views": "4",
+     "age": "8d",
+     "channel": "Gone Jobs",
+     "title": "Knocker-Uppers: The Human Alarm Clocks (8:05)",
+     "url": "https://www.youtube.com/watch?v=Gkxi9ffe-aI"
+    },
+    {
+     "kind": "short",
+     "views": "70",
+     "age": "2w",
+     "channel": "not shown on results page",
+     "title": "Before Alarm Clocks, This Was Someone's Job",
+     "url": "https://www.youtube.com/shorts/VrBq7P4rYv0"
+    }
+   ],
+   "verdict": "Skip.",
+   "facts": null
+  },
+  {
+   "rank": 17,
+   "topic": "European eel origin mystery (already made)",
+   "demand": "high for big channels, low for small",
+   "crowding": "very high",
+   "crowding_note": "At least 7 small long versions in the last month got 6 to 195 views.",
+   "best_long": {
+    "kind": "long",
+    "views": "3.3M",
+    "age": "5y",
+    "channel": "Thoughty2",
+    "title": "Why Nobody Knows How Eels Reproduce",
+    "url": "https://www.youtube.com/watch?v=k61Bk63EvTM"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "4M",
+    "age": "2y",
+    "channel": "not shown on results page",
+    "title": "The Mysterious Lifecycle of Eels",
+    "url": "https://www.youtube.com/shorts/oZROLYvZkFU"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "195",
+     "age": "4w",
+     "channel": "The Deep Why",
+     "title": "Every Theory of Where Eels Come From",
+     "url": "https://www.youtube.com/watch?v=dZiuoF5SxYE"
+    },
+    {
+     "kind": "long",
+     "views": "122",
+     "age": "1mo",
+     "channel": "Animal Oddballs",
+     "title": "Freud Cut Open About 400 Eels",
+     "url": "https://www.youtube.com/watch?v=Fgoa5MJlZW8"
+    },
+    {
+     "kind": "long",
+     "views": "110",
+     "age": "2w",
+     "channel": "Below the Light",
+     "title": "Where Do Eels Come From?",
+     "url": "https://www.youtube.com/watch?v=aSSOYk2g6X0"
+    },
+    {
+     "kind": "long",
+     "views": "35",
+     "age": "6d",
+     "channel": "Know-It-Owl",
+     "title": "How Do Eels Even Exist?",
+     "url": "https://www.youtube.com/watch?v=Mo0JqfzKJMI"
+    },
+    {
+     "kind": "short",
+     "views": "1.1K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "Where Do European Eels Go to Be Born?",
+     "url": "https://www.youtube.com/shorts/vQXZwPeduBs"
+    }
+   ],
+   "verdict": "Low views on our film would match the field, not only our channel.",
+   "facts": null
+  },
+  {
+   "rank": 18,
+   "topic": "Mars Climate Orbiter (already made)",
+   "demand": "low",
+   "crowding": "very high",
+   "crowding_note": "About 15 recent Shorts, 26 to 1.2K views; small long ones got 4 to 127.",
+   "best_long": {
+    "kind": "long",
+    "views": "186K",
+    "age": "12y",
+    "channel": "Scientific American Space Lab",
+    "title": "When NASA Lost a Spacecraft Because It Didn't Use Metric",
+    "url": "https://www.youtube.com/watch?v=urcQAKKAAl0"
+   },
+   "best_short": {
+    "kind": "short",
+    "views": "8K",
+    "age": "2y",
+    "channel": "not shown on results page",
+    "title": "Unit Conversion Errors",
+    "url": "https://www.youtube.com/shorts/oIyfwIsaIkg"
+   },
+   "recent": [
+    {
+     "kind": "long",
+     "views": "127",
+     "age": "2mo",
+     "channel": "THE LAST ASSUMPTION",
+     "title": "NASA's $327M Metric vs Imperial Error",
+     "url": "https://www.youtube.com/watch?v=cR3D894reZs"
+    },
+    {
+     "kind": "long",
+     "views": "13",
+     "age": "1mo",
+     "channel": "One Tiny Mistake",
+     "title": "How One Unit Mistake Destroyed a NASA Mars Spacecraft",
+     "url": "https://www.youtube.com/watch?v=o-zdnP3G7ZE"
+    },
+    {
+     "kind": "long",
+     "views": "8",
+     "age": "1mo",
+     "channel": "The Hidden Tab",
+     "title": "The $327 Million Unit Mistake",
+     "url": "https://www.youtube.com/watch?v=vjPDPMzxo0o"
+    },
+    {
+     "kind": "short",
+     "views": "1.2K",
+     "age": "7h",
+     "channel": "not shown on results page",
+     "title": "A Unit Mix-Up Destroyed NASA's Mars Orbiter",
+     "url": "https://www.youtube.com/shorts/oRXkhQEtw6M"
+    },
+    {
+     "kind": "short",
+     "views": "1.1K",
+     "age": "1mo",
+     "channel": "not shown on results page",
+     "title": "Mars Climate Orbiter: The $125M Unit Mistake",
+     "url": "https://www.youtube.com/shorts/lLmxV6Ql_To"
+    }
+   ],
+   "verdict": "Weakest demand of all topics checked.",
+   "facts": null
+  }
+ ]
+}
