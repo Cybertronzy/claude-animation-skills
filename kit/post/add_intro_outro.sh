@@ -17,6 +17,7 @@ FONT="$HERE/assets/Poppins-Bold.ttf"
 # BUG_X: optional ffmpeg expression for the watermark's x (default: top right).
 # Example, right for the first 3s and then left: BUG_X="if(lt(t,3),W-w-36,20)"
 BUG_X="${BUG_X:-W-w-36}"
+BUG_Y="${BUG_Y:-60}"   # resting y, also an expression
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -47,7 +48,7 @@ ffmpeg -v error -y -i "$IN" -loop 1 -t "$DUR" -i "$WORK/bug.png" -i "$WORK/sting
        fade=t=in:st=0:d=0.35:alpha=1[bug];
   [0:v][bug]overlay=
        x='$BUG_X':
-       y='if(lt(t,0.35),60-44*(1-t/0.35),60)':
+       y='if(lt(t,0.35),60-44*(1-t/0.35),$BUG_Y)':
        shortest=1[v];
   [2:a]adelay=40|40[stingopen];
   [0:a][stingopen]amix=inputs=2:duration=first:normalize=0,
