@@ -47,6 +47,8 @@ film('eel-mystery','eel',f'{R}/eel-mystery/eel-mystery-upload-text.md','eel-myst
 shorts('eel','eel-shorts',0,'','The Eel Mystery')
 film('mars-orbiter','mars',f'{R}/mars-orbiter/mars-orbiter-upload-text.md','mars-orbiter',[['mars-thumbnail-3.jpg','Best single choice'],['mars-thumbnail-1.jpg',''],['mars-thumbnail-2.jpg','']],'5:51','The Mars Mistake','It ends with a lake draining away. If yours ends with people dancing, it is the old one.')
 shorts('mars','mars-shorts',0,'Source: NASA Mars Climate Orbiter Mishap Investigation Board, Phase I Report, 1999.','The Mars Mistake')
+film('lake-peigneur','lake',f'{R}/lake-peigneur/lake-peigneur-upload-text.md','lake-peigneur',[['lake-thumbnail-1.jpg','Best single choice'],['lake-thumbnail-2.jpg',''],['lake-thumbnail-3.jpg','']],'5:08','The Vanished Lake','It opens with "At breakfast time, there was a lake here."')
+l=V[-1]; l['desc'],k=re.subn(r'Watch the last one.*','{{MARS}}',l['desc']); assert k==1
 m=next(v for v in V if v['id']=='mars-orbiter')
 m['desc'],k=re.subn(r'Watch the last one.*','{{EEL}}',m['desc']); assert k==1
 for v in V:

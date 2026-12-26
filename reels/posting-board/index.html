@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HuhTronz posting board</title>
-<meta name="claude:search" content="A posting checklist table for the HuhTronz eel and Mars videos. Every upload step is a row and every full film or Short is a column. Each cell has a copy button and a done tick, with covers to save, film links that fill in by themselves and posting dates. Also called an upload checklist, publishing tracker or content calendar.">
+<meta name="claude:search" content="A posting checklist table for the HuhTronz eel, Mars and lake videos. Every upload step is a row and every full film or Short is a column. Each cell has a copy button and a done tick, with covers to save, film links that fill in by themselves and posting dates. Also called an upload checklist, publishing tracker or content calendar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#14181a,#eef0f0);--mute:light-dark(#566064,#a3adb0);--line:light-dark(#d5dadb,#30373a);--side:light-dark(#f1f3f3,#1a1f21);--eel:#0c5a63;--mars:#a83a1c;--go:light-dark(#ffd23f,#ffd23f);--done:light-dark(#e9f4e4,#1c2b1b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#14181a,#eef0f0);--mute:light-dark(#566064,#a3adb0);--line:light-dark(#d5dadb,#30373a);--side:light-dark(#f1f3f3,#1a1f21);--eel:#0c5a63;--mars:#a83a1c;--lake:#3d3a8c;--go:light-dark(#ffd23f,#ffd23f);--done:light-dark(#e9f4e4,#1c2b1b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -30,7 +30,7 @@ table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-con
 th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top;text-align:left;padding:10px}
 .l{width:var(--l)}.c{width:var(--c)}
 thead th{position:sticky;top:0;z-index:2;color:#fff;font-weight:600;font-size:15px;line-height:1.25;scroll-snap-align:start}
-thead th.eel{background:var(--eel)}thead th.mars{background:var(--mars)}
+thead th.eel{background:var(--eel)}thead th.mars{background:var(--mars)}thead th.lake{background:var(--lake)}
 thead th:first-child{left:0;z-index:4;background:var(--side);color:var(--ink)}
 thead small{display:block;font-size:13px;font-weight:500;margin-bottom:3px}
 .pg{height:6px;border-radius:3px;background:#ffffff40;margin-top:8px}.pg i{display:block;height:100%;border-radius:3px;background:var(--go);width:0}
@@ -60,6 +60,7 @@ td.d{background:var(--done)}
 <div class="set" id="set" hidden>
 <label>Eel film link<input id="eelLink" inputmode="url" placeholder="Paste after it is live"></label>
 <label>Mars film link<input id="marsLink" inputmode="url" placeholder="Paste after it is live"></label>
+<label>Lake film link<input id="lakeLink" inputmode="url" placeholder="Paste after it is live"></label>
 <label>Eel film goes up on<input id="start" type="date"></label>
 <label>Post a Short every<select id="gap"><option value="1">1 day</option><option value="2">2 days</option></select></label>
 <p>The links fill themselves into every description. Until you add one, the text says the film is on our channel, so nothing breaks. <span id="save"></span></p>
@@ -71,12 +72,13 @@ td.d{background:var(--done)}
 <script>
 {
 const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const V=VIDEOS, FILM={eel:V.find(v=>v.id==='eel-mystery'),mars:V.find(v=>v.id==='mars-orbiter')};
-let S={eelLink:'',marsLink:'',start:'2026-12-27',gap:'2',t:{}};
+const V=VIDEOS, FILM={eel:V.find(v=>v.id==='eel-mystery'),mars:V.find(v=>v.id==='mars-orbiter'),lake:V.find(v=>v.id==='lake-peigneur')};
+let S={eelLink:'',marsLink:'',lakeLink:'',start:'2026-12-27',gap:'2',t:{}};
 const link=f=>/^https:\/\/\S+$/.test(S[f+'Link'].trim())?S[f+'Link'].trim():'';
 const fill=(v,s)=>s.replace('{{FILM}}',()=>link(v.fam)?'The full story: '+link(v.fam):'The full story is on our channel, HuhTronz.')
- .replace('{{EEL}}',()=>link('eel')?'Watch the last one, the animal nobody has ever seen born: '+link('eel'):'Watch the last one, "The Animal Nobody Has Ever Seen Born", on this channel.');
-const date=v=>{const i=V.indexOf(v),g=+S.gap,m=V.indexOf(FILM.mars),off=i===0?0:i<m?1+(i-1)*g:i===m?1+(m-1)*g:1+(m-1)*g+1+(i-m-1)*g;
+ .replace('{{EEL}}',()=>link('eel')?'Watch the last one, the animal nobody has ever seen born: '+link('eel'):'Watch the last one, "The Animal Nobody Has Ever Seen Born", on this channel.')
+ .replace('{{MARS}}',()=>link('mars')?'Watch the last one, the tiny mistake that destroyed a spacecraft: '+link('mars'):'Watch the last one, "The Tiny Mistake That Destroyed a Spacecraft", on this channel.');
+const date=v=>{const g=+S.gap;let off=0;for(let k=1;k<=V.indexOf(v);k++)off+=V[k-1].film&&!V[k].film?1:g; // a Short follows its film the next day
  const p=S.start.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]+off);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
 const intro=v=>v.desc.split('\n\n').slice(0,2).join('\n\n')+'\n\nThe narration uses a computer-generated voice.\n\n'+v.hash;
 const only='Full films only. Skip this for a Short.';
@@ -101,7 +103,7 @@ const R=[
 ['cat','Category',v=>({v:'Education'})],
 ['rel','Related video',v=>v.film?{v:'For Shorts only. Skip this for a film.',skip:1}:{v:FILM[v.fam].title,n:'Set this only after the film is public. It is the link viewers can tap.'}],
 ['chap','Chapters',v=>v.film?{v:v.chap,n:'Already in the description. Check that they appear on the bar.'}:{v:only,skip:1}],
-['end','End screen',v=>v.film?{v:'Video box from '+v.end+' to the end',n:v.fam==='eel'?'On the wooden screen at the right. Choose Best for viewer now. Change it to the Mars film once that is live.':'On the framed screen at the right. Choose the eel film.'}:{v:only,skip:1}],
+['end','End screen',v=>v.film?{v:'Video box from '+v.end+' to the end',n:v.fam==='eel'?'On the wooden screen at the right. Choose Best for viewer now. Change it to the Mars film once that is live.':v.fam==='mars'?'On the framed screen at the right. Choose the eel film now. Change it to the lake film once that is live.':'On the framed screen at the right. Choose the Mars film.'}:{v:only,skip:1}],
 ['langs','Titles in other languages',v=>v.film?{ln:v.langs,v:v.langs.map(l=>l.join('\n')).join('\n\n'),n:'Computer translations, not checked by a native speaker.'}:{v:only,skip:1}],
 ['vis','Visibility',v=>({v:'Public',n:'Or Schedule for '+date(v)+'.',live:1})],
 ['pin','Pinned comment',v=>({v:v.pin,n:'Post it, then hold the comment and choose Pin.'})],
@@ -140,7 +142,7 @@ function cell(r,v){
  const b=el('div','b');b.append(btn(o.ln?'Copy all':'Copy',()=>copy(r[2](v).v)));
  if(!o.skip){const l=el('label','t'),c=el('input');c.type='checkbox';c.id='c-'+k.replace('.','-');c.setAttribute('aria-label','Done: '+r[1]+', '+v.title);c.onchange=()=>put({['t.'+k]:c.checked});l.append(c,'Done');b.append(l);cells[k]={c,td}}
  td.append(b);return td}
-const nm=v=>v.name||v.title, kind=(v)=>{const f=V.filter(w=>w.fam===v.fam&&!w.film);return (v.fam==='eel'?'Eel ':'Mars ')+(v.film?'full film':'Short '+(f.indexOf(v)+1)+' of '+f.length)};
+const nm=v=>v.name||v.title, kind=(v)=>{const f=V.filter(w=>w.fam===v.fam&&!w.film);return ({eel:'Eel ',mars:'Mars ',lake:'Lake '})[v.fam]+(v.film?'full film':'Short '+(f.indexOf(v)+1)+' of '+f.length)};
 $('cg').append(el('col','l'),...V.map(()=>el('col','c')));
 const hr=el('tr'),c0=el('th','','Step');c0.scope='col';hr.append(c0);
 const pg=V.map((v,i)=>{const t=el('th',v.fam);t.scope='col';t.id='v-'+v.id;const s=el('small'),p=el('div','pg'),f=el('i');p.append(f);t.append(s,nm(v),p);hr.append(t);const o=el('option','',(i+1)+'. '+kind(v)+': '+nm(v));o.value=v.id;$('jump').append(o);return{v,s,f}});
@@ -149,7 +151,7 @@ for(const r of R){const tr=el('tr',r[0]?'':'g'),th=el('th','',r[1]);tr.append(th
 $('jump').onchange=()=>{const t=$('v-'+$('jump').value);$('wrap').scrollTo({left:t.offsetLeft-c0.offsetWidth})};
 let st;$('wrap').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=$('wrap'),x=w.scrollLeft+c0.offsetWidth;let b=V[0],d=1e9;for(const v of V){const q=Math.abs($('v-'+v.id).offsetLeft-x);if(q<d){d=q;b=v}}if(document.activeElement!==$('jump'))$('jump').value=b.id},120)},{passive:true});
 $('setb').onclick=()=>{const h=$('set').hidden=!$('set').hidden;$('setb').setAttribute('aria-expanded',!h)};
-const F=['eelLink','marsLink','start','gap'];
+const F=['eelLink','marsLink','lakeLink','start','gap'];
 function show(){for(const f of F)if(document.activeElement!==$(f))$(f).value=S[f];for(const k in cells){const on=!!S.t[k];cells[k].c.checked=on;cells[k].td.className=on?'d':''}
  for(const p of pg){const n=rows.filter(r=>S.t[key(r,p.v)]).length,t=total(p.v);p.s.textContent=kind(p.v)+' · '+n+' of '+t+' done';p.f.style.width=100*n/t+'%'}for(const f of live)f()}
 const apply=(s,p)=>{const o={...s,t:{...s.t}};for(const k in p)if(k.startsWith('t.')){if(p[k])o.t[k.slice(2)]=true;else delete o.t[k.slice(2)]}else o[k]=p[k];return o};
@@ -165,7 +167,7 @@ show();
  c.use('downloads').then(d=>{dl=d;if(!d)document.querySelectorAll('.sv').forEach(b=>b.remove())});
  db=await c.use('db');if(!db){$('save').textContent='Ticks are kept on this device only.';return}
  db.doc('board/main').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;
-  if(s.exists){const d=s.data();S=apply({eelLink:'',marsLink:'',start:'2026-12-27',gap:'2',...d,t:{...(d.t||{})}},pend);show();local()}
+  if(s.exists){const d=s.data();S=apply({eelLink:'',marsLink:'',lakeLink:'',start:'2026-12-27',gap:'2',...d,t:{...(d.t||{})}},pend);show();local()}
   const first=!ready;ready=true;if(first&&(Object.keys(pend).length||(!s.exists&&Object.keys(S.t).length)))push()},()=>{$('save').textContent='Not saved online. Kept on this phone for now.'})})();
 }
 </script></body></html>
