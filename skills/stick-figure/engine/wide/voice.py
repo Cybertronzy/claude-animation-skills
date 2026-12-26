@@ -2,7 +2,7 @@
 # voice.py [speed]  -> one Kokoro take per line, joined with the pauses, and word timings measured line by line
 import json,sys,os,re,glob,difflib,tempfile,shutil,numpy as np,soundfile as sf,sherpa_onnx
 KIT=os.path.realpath(os.path.join(os.path.dirname(os.path.realpath(__file__)),'../../../../kit'))
-speed=float(sys.argv[1]) if len(sys.argv)>1 else 1.05; LEAD=.35
+speed=float(sys.argv[1]) if len(sys.argv)>1 else 1.05; LEAD=float(os.environ.get('LEAD','.35'))
 from kokoro_onnx import Kokoro,EspeakConfig
 import espeakng_loader
 data=espeakng_loader.get_data_path()

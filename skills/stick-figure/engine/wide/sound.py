@@ -205,6 +205,6 @@ def mixdown(mg=.5,sg=.62):
     vo=hp(vo,85); vo=vo+bp(vo,2600,5600)*.22; env=np.maximum(lp(np.abs(vo),18)*1.5,1e-5); vo*=np.where(env>.12,(.12/env)**.42,1.); vo/=np.max(np.abs(vo)); V=np.zeros(N,np.float32); V[:min(N,len(vo))]=vo[:N]
     act=np.clip(lp(np.abs(V),5)/.05,0,1); mix=np.zeros((N,2),np.float32)
     for c in (0,1): wet=signal.oaconvolve(verb,ir[:,c])[:N]; mix[:,c]=V*.92+mus[:,c]*mg*(1-.55*act)+lp(sfx[:,c],8500)*sg*(1-.3*act)+wet*.30*(1-.52*act)
-    k=int(.8*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]; mix=np.tanh(mix*1.05); mix/=np.max(np.abs(mix))/.9; sf.write('audio/mix.wav',mix,SR)
+    k=int(globals().get("FADE",.8)*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]; mix=np.tanh(mix*1.05); mix/=np.max(np.abs(mix))/.9; sf.write('audio/mix.wav',mix,SR)
     r=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9); m=act>.5
     print('len %.2f  voice %.1f dB | music under voice %.1f | sfx %.1f | mix %.1f'%(END,r(V[m]*.92),r(mus[m,0]*mg*(1-.55*act[m])),r(sfx[m,0]*sg*(1-.3*act[m])),r(mix)))
