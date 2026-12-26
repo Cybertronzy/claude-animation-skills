@@ -1,0 +1,6 @@
+seg/
+stills/
+*.mp4
+audio/*.wav
+audio/cache.json
+covers/raw*.jpg

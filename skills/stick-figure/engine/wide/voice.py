@@ -40,9 +40,16 @@ for i,(ch,line,gap) in enumerate(L):
     if str(i) in TIMES: st=list(TIMES[str(i)])
     miss=[ws[j] for j in range(len(ws)) if st[j] is None]
     if st[0] is None: st[0]=0
-    for j in range(len(ws)):
-        if st[j] is None:
-            h=next((q for q in range(j+1,len(ws)) if st[q] is not None),None); st[j]=st[j-1]+((st[h]-st[j-1])/(h-j+1) if h else .3)
+    used={b.b+q for b in sm.get_matching_blocks() for q in range(b.size)}
+    j=0
+    while j<len(ws):                       # a run of unheard words (usually a number the listener wrote as digits)
+        if st[j] is not None: j+=1; continue
+        h=j
+        while h<len(ws) and st[h] is None: h+=1
+        lo=st[j-1]; hi=st[h] if h<len(ws) else dur-.12; cand=[a[1] for q,a in enumerate(asr) if q not in used and lo<a[1]<hi]
+        b0=min(cand) if cand else lo+(hi-lo)/(h-j+1); w8=[len(norm(w))+1 for w in ws[j:h]]; acc=0
+        for q in range(j,h): st[q]=b0+(hi-b0)*acc/sum(w8); acc+=w8[q-j]
+        j=h
     for j,w in enumerate(ws):
         e=st[j+1] if j+1<len(ws) else dur; W.append(dict(w=w,s=round(t+st[j],3),e=round(t+min(e,st[j]+1.2),3),line=i))
     rows.append((i,ch,round(t,2),round(dur,2),miss)); out+=[x,np.zeros(int(gap*sr))]; t+=len(x)/sr+int(gap*sr)/sr
