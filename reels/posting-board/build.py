@@ -27,6 +27,14 @@ TAGS={
 'last-chance':"mars climate orbiter, nasa mission control, last chance, trajectory correction, spacecraft lost, mars mission, nasa mistake, space history",
 'long-dart':"how to fly to mars, mars journey, nine months to mars, orbital mechanics, mars mission, space navigation, moving target, space physics",
 'too-early':"mars climate orbiter, lost signal, nasa signal lost, behind mars, 49 seconds, spacecraft lost, mars mission, space mystery",
+'shallow-tower':"lake peigneur, oil rig disaster, sinkhole, vanished lake, salt mine, louisiana history, engineering disasters, lake disappeared, 1980",
+'underground-river':"lake peigneur, salt mine, mine escape, survival story, true story, mine flooding, louisiana history, underground, 1980",
+'canal-backwards':"lake peigneur, canal ran backwards, delcambre canal, river flowing backwards, waterfall, louisiana, vanished lake, strange geography",
+'tree-left':"lake peigneur, whirlpool, giant whirlpool, fishing story, vanished lake, louisiana, fishermen escape, true story, 1980",
+'lost-evidence':"lake peigneur, unsolved mystery, oil rig, salt mine, vanished lake, investigation, texaco, engineering disasters, what caused it",
+'four-men':"lake peigneur, salt mine, mine rescue, foreman, survival story, true story, mine flooding, everyday heroes, louisiana history",
+'barges-back':"lake peigneur, whirlpool, barges, why things float, vanished lake, buoyancy, louisiana, strange history, 1980",
+'boring-meeting':"lake peigneur, safety meeting, fire drill, evacuation plan, workplace safety, mine escape, survival story, true story, lessons",
 }
 V=[]
 def film(id,fam,p,sh,cov,end,play,story):
@@ -49,6 +57,7 @@ film('mars-orbiter','mars',f'{R}/mars-orbiter/mars-orbiter-upload-text.md','mars
 shorts('mars','mars-shorts',0,'Source: NASA Mars Climate Orbiter Mishap Investigation Board, Phase I Report, 1999.','The Mars Mistake')
 film('lake-peigneur','lake',f'{R}/lake-peigneur/lake-peigneur-upload-text.md','lake-peigneur',[['lake-thumbnail-1.jpg','Best single choice'],['lake-thumbnail-2.jpg',''],['lake-thumbnail-3.jpg','']],'5:08','The Vanished Lake','It opens with "At breakfast time, there was a lake here."')
 l=V[-1]; l['desc'],k=re.subn(r'Watch the last one.*','{{MARS}}',l['desc']); assert k==1
+shorts('lake','lake-shorts',0,'Based on published accounts of the 1981 US mine safety report on the flooding.','The Vanished Lake')
 m=next(v for v in V if v['id']=='mars-orbiter')
 m['desc'],k=re.subn(r'Watch the last one.*','{{EEL}}',m['desc']); assert k==1
 for v in V:
