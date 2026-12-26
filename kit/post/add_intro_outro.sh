@@ -14,6 +14,10 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PYBIN="${PYBIN:-python3}"
 FONT="$HERE/assets/Poppins-Bold.ttf"
 
+# BUG_X: optional ffmpeg expression for the watermark's x (default: top right).
+# Example, right for the first 3s and then left: BUG_X="if(lt(t,3),W-w-36,20)"
+BUG_X="${BUG_X:-W-w-36}"
+
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -42,7 +46,7 @@ ffmpeg -v error -y -i "$IN" -loop 1 -t "$DUR" -i "$WORK/bug.png" -i "$WORK/sting
   [1:v]format=rgba,
        fade=t=in:st=0:d=0.35:alpha=1[bug];
   [0:v][bug]overlay=
-       x='W-w-36':
+       x='$BUG_X':
        y='if(lt(t,0.35),60-44*(1-t/0.35),60)':
        shortest=1[v];
   [2:a]adelay=40|40[stingopen];
