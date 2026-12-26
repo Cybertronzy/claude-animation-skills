@@ -2,14 +2,14 @@ import json
 S=[]
 def A(ch,*L):
     for t,g in L: S.append([ch,t,g])
-A("o",("September 23rd, 1999. A spacecraft is about to go behind Mars. When it does, its radio signal will disappear.",.3),
-("That's fine. That's the plan. The engineers even know the exact second it should happen.",.7),
+A("o",("This spacecraft was destroyed by a number. And the number was correct.",.6),
+("September 23rd, 1999. It's about to go behind Mars. When it does, its radio signal will disappear. That's the plan. The engineers even know the exact second.",.7),
 ("The signal disappears.",.8),
 ("Forty-nine seconds too early.",.9),
 ("It should come back in about twenty-one minutes. So they wait. Twenty-one minutes. Twenty-two. Thirty.",.7),
 ("It never comes back.",.9),
 ("There was no explosion on camera. No alien. No meteor.",.4),
-("The thing that destroyed this spacecraft was a number. And the number was correct.",.6),
+("Just that one correct number.",.6),
 ("So how does a correct number destroy a spacecraft?",2.1))
 A("1",("Meet the Mars Climate Orbiter. It launched in December 1998, and its job was lovely. It was going to be a weather satellite for another planet.",.45),
 ("The journey took nine months. And getting there is like throwing a dart at a moving target, from another moving target, when the dart takes nine months to land.",.5),

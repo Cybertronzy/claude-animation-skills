@@ -1,0 +1,75 @@
+1
+00:00:00,060 --> 00:00:02,301
+This spacecraft had only one wing.
+
+2
+00:00:02,351 --> 00:00:04,722
+Its solar panel stuck out on one side.
+
+3
+00:00:04,772 --> 00:00:06,192
+And sunlight pushes.
+
+4
+00:00:06,212 --> 00:00:07,392
+Very, very gently.
+
+5
+00:00:07,412 --> 00:00:08,516
+But it pushes.
+
+6
+00:00:08,566 --> 00:00:10,306
+So the light kept trying to turn it
+
+7
+00:00:10,326 --> 00:00:10,950
+around.
+
+8
+00:00:11,000 --> 00:00:13,380
+To hold steady, it fired little puffs
+
+9
+00:00:13,400 --> 00:00:14,740
+from its thrusters.
+
+10
+00:00:14,760 --> 00:00:16,980
+Ten to fourteen times more often than
+
+11
+00:00:17,000 --> 00:00:18,684
+the navigators expected.
+
+12
+00:00:18,734 --> 00:00:20,874
+And every puff nudged it a tiny bit off
+
+13
+00:00:20,894 --> 00:00:21,664
+its path.
+
+14
+00:00:21,714 --> 00:00:23,374
+That's fine, if somebody counts the
+
+15
+00:00:23,394 --> 00:00:24,547
+puffs properly.
+
+16
+00:00:24,597 --> 00:00:26,497
+One team counted in pounds.
+
+17
+00:00:26,517 --> 00:00:28,433
+The other thought it was newtons.
+
+18
+00:00:28,483 --> 00:00:30,703
+Nine months later, it flew into the air
+
+19
+00:00:30,723 --> 00:00:31,714
+of Mars.

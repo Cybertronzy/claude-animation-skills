@@ -3,7 +3,7 @@ const at = (l, i) => WORDS.filter(w => w.line === l)[i].s, wd = (l, s, k = 0) =>
 var SHOTS = []; const shot = (start, tr, draw) => SHOTS.push({ start, tr, draw });
 const cam = (c, x, y, z = 1, r = 0) => { c.setTransform(1, 0, 0, 1, 0, 0); c.translate(540, 960); c.rotate(r); c.scale(z, z); c.translate(-x, -y); };
 const bg = (c, ...cols) => { id(c); c.fillStyle = lg(c, 0, 0, 0, H, cols.map((q, i) => [i / (cols.length - 1), q])); c.fillRect(0, 0, W, H); };
-const T = (c, s, x, y, z, col = '#fff', sw = 14, al = 'center', st = INK) => text(c, s, x, y, z, col, st, sw, 'Poppins', 700, al);
+const T = (c, s, x, y, z, col = '#fff', sw = 14, al = 'center', st = INK) => text(c, s, x, y, z, col, st, Math.min(sw, z * .3), 'Poppins', 700, al);
 const at2 = (c, x, y, k, r, fn) => { if (k <= 0) return; c.save(); c.translate(x, y); c.rotate(r); c.scale(k, k); fn(c); c.restore(); };
 const wob = (t, k = 1, s = 0) => Math.sin(t * k + s);
 // ---------- eels ----------

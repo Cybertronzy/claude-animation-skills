@@ -12,12 +12,12 @@ The Mars Climate Orbiter slipped behind Mars 49 seconds too early and never came
 
 Watch the last one, the animal nobody has ever seen born: PASTE-EEL-VIDEO-LINK
 
-0:00 49 seconds early
-0:42 The weather robot
-1:26 The lopsided wing
-2:12 Two teams, one number
+0:00 A correct number
+0:41 The weather robot
+1:25 The lopsided wing
+2:11 Two teams, one number
 2:57 The clues they had
-3:42 The last chance
+3:41 The last chance
 4:21 The real number
 4:51 The loud one
 
@@ -39,13 +39,36 @@ What's the smallest mistake you've made that caused the biggest mess?
 
 ## Thumbnails
 Three to choose from. If YouTube Studio offers "Test & compare", add all three and let viewers decide.
-- mars-thumbnail-1.jpg: 49 SECONDS EARLY (use this one if you can only pick one)
+- mars-thumbnail-1.jpg: 49 SECONDS EARLY
 - mars-thumbnail-2.jpg: ONE WRONG UNIT
-- mars-thumbnail-3.jpg: 1 KILLED IT
+- mars-thumbnail-3.jpg: 1 KILLED IT (use this one if you can only pick one, because the film now opens with the same picture)
 
 ## Settings
 - Category: Education
 - Made for kids: No
 - Altered or AI content question: No (it is clearly a cartoon)
-- Subtitles: upload mars-orbiter-captions.srt (English)
-- End screen: put a video box on the big framed screen on the right, from 5:52 to the end
+- Video language: English. Subtitles: upload mars-orbiter-captions.srt (English)
+- End screen: put a video box on the big framed screen on the right, from 5:51 to the end
+
+## Titles in other languages
+Computer translations, not checked by a native speaker.
+
+**Hindi**
+वह छोटी सी गलती जिसने एक अंतरिक्ष यान को तबाह कर दिया
+1999 में NASA ने एक नंबर की वजह से अपना अंतरिक्ष यान खो दिया। और वह नंबर सही था।
+
+**Spanish**
+El pequeño error que destruyó una nave espacial
+En 1999, la NASA perdió una nave espacial por un número. Y el número era correcto.
+
+**Portuguese (Brazil)**
+O pequeno erro que destruiu uma nave espacial
+Em 1999, a NASA perdeu uma nave espacial por causa de um número. E o número estava certo.
+
+**Indonesian**
+Kesalahan Kecil yang Menghancurkan Wahana Antariksa
+Pada 1999, NASA kehilangan sebuah wahana antariksa gara-gara satu angka. Padahal angkanya benar.
+
+**French**
+La petite erreur qui a détruit un vaisseau spatial
+En 1999, la NASA a perdu un vaisseau spatial à cause d'un nombre. Et ce nombre était correct.

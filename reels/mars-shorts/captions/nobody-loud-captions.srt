@@ -1,0 +1,75 @@
+1
+00:00:00,060 --> 00:00:01,320
+Somebody noticed.
+
+2
+00:00:01,340 --> 00:00:02,942
+Nobody said it loudly.
+
+3
+00:00:02,992 --> 00:00:06,572
+In 1999, a spacecraft was drifting off
+
+4
+00:00:06,592 --> 00:00:08,386
+course on its way to Mars.
+
+5
+00:00:08,436 --> 00:00:09,936
+The numbers looked strange.
+
+6
+00:00:09,956 --> 00:00:11,415
+And people could see it.
+
+7
+00:00:11,465 --> 00:00:12,645
+They talked about it.
+
+8
+00:00:12,665 --> 00:00:14,338
+They sent emails about it.
+
+9
+00:00:14,388 --> 00:00:16,208
+But there was an official system for
+
+10
+00:00:16,228 --> 00:00:18,768
+problems. The kind that forces somebody
+
+11
+00:00:18,788 --> 00:00:20,285
+to stop and check.
+
+12
+00:00:20,335 --> 00:00:21,907
+It never went in there.
+
+13
+00:00:22,036 --> 00:00:24,016
+Two teams were using different units the
+
+14
+00:00:24,036 --> 00:00:26,656
+whole time. The spacecraft never came
+
+15
+00:00:26,676 --> 00:00:27,208
+back.
+
+16
+00:00:27,258 --> 00:00:29,078
+Everybody had a small worry.
+
+17
+00:00:29,098 --> 00:00:30,724
+Nobody had a loud one.
+
+18
+00:00:30,774 --> 00:00:32,354
+So if something looks wrong today,
+
+19
+00:00:32,374 --> 00:00:33,493
+say it twice.

@@ -1,0 +1,71 @@
+1
+00:00:00,060 --> 00:00:01,560
+A correct number destroyed this
+
+2
+00:00:01,580 --> 00:00:02,618
+spacecraft.
+
+3
+00:00:02,668 --> 00:00:05,928
+In 1999, two teams were guiding it to
+
+4
+00:00:05,948 --> 00:00:06,728
+Mars.
+
+5
+00:00:06,778 --> 00:00:08,758
+One team measured every little push from
+
+6
+00:00:08,778 --> 00:00:11,431
+its thrusters, and sent the number over.
+
+7
+00:00:11,481 --> 00:00:12,661
+They meant pounds.
+
+8
+00:00:12,681 --> 00:00:14,567
+The other team read newtons.
+
+9
+00:00:14,617 --> 00:00:16,677
+One pound of force is about four and a
+
+10
+00:00:16,697 --> 00:00:17,852
+half newtons.
+
+11
+00:00:17,902 --> 00:00:20,202
+So every push was more than four times
+
+12
+00:00:20,222 --> 00:00:22,564
+stronger than the navigators believed.
+
+13
+00:00:22,614 --> 00:00:24,733
+It went on like that for nine months.
+
+14
+00:00:24,783 --> 00:00:26,510
+It was meant to pass two hundred and
+
+15
+00:00:26,530 --> 00:00:28,843
+twenty-six kilometers above Mars.
+
+16
+00:00:28,863 --> 00:00:30,778
+It came in at fifty-seven.
+
+17
+00:00:30,828 --> 00:00:32,008
+The number was right.
+
+18
+00:00:32,028 --> 00:00:33,377
+The unit was wrong.

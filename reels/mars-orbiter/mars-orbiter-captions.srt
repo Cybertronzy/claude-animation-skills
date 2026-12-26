@@ -1,484 +1,571 @@
 1
-00:00:00,350 --> 00:00:06,810
-September 23rd, 1999. A spacecraft is about to go behind Mars.
+00:00:00,100 --> 00:00:02,800
+This spacecraft was destroyed by a number.
 
 2
-00:00:06,830 --> 00:00:10,185
-When it does, its radio signal will disappear.
-
-3
-00:00:10,235 --> 00:00:12,295
-That's fine. That's the plan.
-
-4
-00:00:12,315 --> 00:00:15,578
-The engineers even know the exact second it should happen.
-
-5
-00:00:16,028 --> 00:00:17,687
-The signal disappears.
-
-6
-00:00:18,237 --> 00:00:20,328
-Forty-nine seconds too early.
-
-7
-00:00:20,978 --> 00:00:23,198
-It should come back in about twenty-one minutes.
-
-8
-00:00:23,218 --> 00:00:25,358
-So they wait. Twenty-one minutes.
-
-9
-00:00:25,378 --> 00:00:26,961
-Twenty-two. Thirty.
-
-10
-00:00:27,411 --> 00:00:28,919
-It never comes back.
-
-11
-00:00:29,569 --> 00:00:31,629
-There was no explosion on camera.
-
-12
-00:00:31,649 --> 00:00:33,504
-No alien. No meteor.
-
-13
-00:00:33,654 --> 00:00:36,674
-The thing that destroyed this spacecraft was a number.
-
-14
-00:00:36,694 --> 00:00:38,294
+00:00:02,820 --> 00:00:04,421
 And the number was correct.
 
+3
+00:00:04,771 --> 00:00:07,661
+September 23rd, 1999.
+
+4
+00:00:07,891 --> 00:00:10,111
+It's about to go behind Mars.
+
+5
+00:00:10,131 --> 00:00:13,471
+When it does, its radio signal will disappear.
+
+6
+00:00:13,491 --> 00:00:14,751
+That's the plan.
+
+7
+00:00:14,771 --> 00:00:17,630
+The engineers even know the exact second.
+
+8
+00:00:18,080 --> 00:00:19,739
+The signal disappears.
+
+9
+00:00:20,289 --> 00:00:22,380
+Forty-nine seconds too early.
+
+10
+00:00:23,030 --> 00:00:25,250
+It should come back in about twenty-one minutes.
+
+11
+00:00:25,270 --> 00:00:27,410
+So they wait. Twenty-one minutes.
+
+12
+00:00:27,430 --> 00:00:29,013
+Twenty-two. Thirty.
+
+13
+00:00:29,463 --> 00:00:30,971
+It never comes back.
+
+14
+00:00:31,621 --> 00:00:33,681
+There was no explosion on camera.
+
 15
-00:00:38,645 --> 00:00:41,575
-So how does a correct number destroy a spacecraft?
+00:00:33,701 --> 00:00:35,556
+No alien. No meteor.
 
 16
-00:00:43,425 --> 00:00:45,725
-Meet the Mars Climate Orbiter.
+00:00:35,706 --> 00:00:37,652
+Just that one correct number.
 
 17
-00:00:45,745 --> 00:00:50,765
-It launched in December 1998, and its job was lovely.
+00:00:38,002 --> 00:00:40,932
+So how does a correct number destroy a spacecraft?
 
 18
-00:00:50,785 --> 00:00:54,095
-It was going to be a weather satellite for another planet.
+00:00:42,792 --> 00:00:45,092
+Meet the Mars Climate Orbiter.
 
 19
-00:00:54,295 --> 00:00:56,355
-The journey took nine months.
+00:00:45,112 --> 00:00:47,842
+It launched in December 1998,
 
 20
-00:00:56,375 --> 00:00:59,795
-And getting there is like throwing a dart at a moving target,
+00:00:48,152 --> 00:00:50,132
+and its job was lovely.
 
 21
-00:00:59,815 --> 00:01:04,150
-from another moving target, when the dart takes nine months to land.
+00:00:50,152 --> 00:00:53,462
+It was going to be a weather satellite for another planet.
 
 22
-00:01:04,400 --> 00:01:06,220
-The aim had to be very good.
+00:00:53,662 --> 00:00:55,722
+The journey took nine months.
 
 23
-00:01:06,240 --> 00:01:09,741
-Pass too far from Mars, and you sail off into space.
+00:00:55,742 --> 00:00:59,162
+And getting there is like throwing a dart at a moving target,
 
 24
-00:01:09,761 --> 00:01:12,141
-Pass too close, and you hit the atmosphere.
+00:00:59,182 --> 00:01:00,762
+from another moving target,
 
 25
-00:01:12,161 --> 00:01:15,080
-At that speed, even thin air is a wall.
+00:01:00,782 --> 00:01:03,517
+when the dart takes nine months to land.
 
 26
-00:01:15,330 --> 00:01:18,990
-The plan was to pass two hundred and twenty-six kilometers above
+00:01:03,767 --> 00:01:05,587
+The aim had to be very good.
 
 27
-00:01:19,010 --> 00:01:23,290
-Mars. The lowest it could possibly survive was about eighty.
+00:01:05,607 --> 00:01:09,108
+Pass too far from Mars, and you sail off into space.
 
 28
-00:01:23,540 --> 00:01:25,422
-Remember that number. Eighty.
+00:01:09,128 --> 00:01:11,508
+Pass too close, and you hit the atmosphere.
 
 29
-00:01:27,272 --> 00:01:29,572
-The orbiter had one odd feature.
+00:01:11,528 --> 00:01:14,447
+At that speed, even thin air is a wall.
 
 30
-00:01:29,592 --> 00:01:32,532
-Its solar panel stuck out on one side only,
+00:01:14,697 --> 00:01:18,357
+The plan was to pass two hundred and twenty-six kilometers above
 
 31
-00:01:32,552 --> 00:01:34,655
-like a bird with a single wing.
+00:01:18,377 --> 00:01:22,657
+Mars. The lowest it could possibly survive was about eighty.
 
 32
-00:01:34,855 --> 00:01:37,875
-Now, sunlight pushes. Very, very gently,
+00:01:22,907 --> 00:01:24,087
+Remember that number.
 
 33
-00:01:37,895 --> 00:01:40,835
-but it pushes. And on a lopsided spacecraft,
+00:01:24,107 --> 00:01:24,789
+Eighty.
 
 34
-00:01:40,855 --> 00:01:43,147
-that push slowly tries to turn it.
+00:01:26,639 --> 00:01:28,939
+The orbiter had one odd feature.
 
 35
-00:01:43,347 --> 00:01:46,607
-So inside, small spinning wheels pushed back.
+00:01:28,959 --> 00:01:31,899
+Its solar panel stuck out on one side only,
 
 36
-00:01:46,627 --> 00:01:50,527
-When those wheels got too fast, little thrusters fired to calm them
+00:01:31,919 --> 00:01:34,022
+like a bird with a single wing.
 
 37
-00:01:50,547 --> 00:01:51,130
-down.
+00:01:34,222 --> 00:01:35,962
+Now, sunlight pushes.
 
 38
-00:01:51,330 --> 00:01:55,710
-Each puff was tiny. But each one also nudged the orbiter's path,
+00:01:35,982 --> 00:01:38,362
+Very, very gently, but it pushes.
 
 39
-00:01:55,730 --> 00:01:56,688
-just a little.
+00:01:38,382 --> 00:01:40,202
+And on a lopsided spacecraft,
 
 40
-00:01:56,838 --> 00:02:00,578
-And because of that single wing, the puffs came ten to fourteen
+00:01:40,222 --> 00:01:42,514
+that push slowly tries to turn it.
 
 41
-00:02:00,598 --> 00:02:03,484
-times more often than the navigators expected.
+00:01:42,714 --> 00:01:45,974
+So inside, small spinning wheels pushed back.
 
 42
-00:02:03,684 --> 00:02:05,344
-Tiny nudge. Tiny nudge.
+00:01:45,994 --> 00:01:47,974
+When those wheels got too fast,
 
 43
-00:02:05,364 --> 00:02:07,255
-Tiny nudge. For nine months.
+00:01:47,994 --> 00:01:50,497
+little thrusters fired to calm them down.
 
 44
-00:02:07,505 --> 00:02:11,690
-That's not a problem, as long as somebody is counting them properly.
+00:01:50,697 --> 00:01:52,357
+Each puff was tiny.
 
 45
-00:02:13,540 --> 00:02:16,560
-There were two teams. One, in Colorado,
+00:01:52,377 --> 00:01:55,077
+But each one also nudged the orbiter's path,
 
 46
-00:02:16,580 --> 00:02:18,320
-looked after the spacecraft.
+00:01:55,097 --> 00:01:56,055
+just a little.
 
 47
-00:02:18,340 --> 00:02:21,751
-Their software worked out how hard each puff had pushed.
+00:01:56,205 --> 00:01:58,025
+And because of that single wing,
 
 48
-00:02:21,801 --> 00:02:23,861
-They sent that number to the other team,
+00:01:58,045 --> 00:02:01,305
+the puffs came ten to fourteen times more often than the
 
 49
-00:02:23,881 --> 00:02:27,887
-in California, who worked out where the spacecraft was going.
+00:02:01,325 --> 00:02:02,851
+navigators expected.
 
 50
-00:02:28,137 --> 00:02:29,825
-Let's say the file says one.
+00:02:03,051 --> 00:02:04,711
+Tiny nudge. Tiny nudge.
 
 51
-00:02:30,175 --> 00:02:33,115
-The Colorado software means one pound of force,
+00:02:04,731 --> 00:02:06,622
+Tiny nudge. For nine months.
 
 52
-00:02:33,135 --> 00:02:34,386
-for one second.
+00:02:06,872 --> 00:02:10,292
+That's not a problem, as long as somebody is counting them
 
 53
-00:02:34,536 --> 00:02:38,276
-The California team reads one newton, for one second.
+00:02:10,312 --> 00:02:11,057
+properly.
 
 54
-00:02:38,296 --> 00:02:40,744
-Because that's what the rules said it would be.
+00:02:12,907 --> 00:02:14,327
+There were two teams.
 
 55
-00:02:40,994 --> 00:02:43,134
-Same number. Different thing.
+00:02:14,347 --> 00:02:17,687
+One, in Colorado, looked after the spacecraft.
 
 56
-00:02:43,154 --> 00:02:46,248
-One pound of force is about four and a half newtons.
+00:02:17,707 --> 00:02:21,118
+Their software worked out how hard each puff had pushed.
 
 57
-00:02:46,448 --> 00:02:50,508
-So every single puff was really more than four times stronger than
+00:02:21,168 --> 00:02:23,228
+They sent that number to the other team,
 
 58
-00:02:50,528 --> 00:02:52,209
-the navigators believed.
+00:02:23,248 --> 00:02:27,254
+in California, who worked out where the spacecraft was going.
 
 59
-00:02:52,459 --> 00:02:54,999
-The number was right. The unit was wrong.
+00:02:27,504 --> 00:02:29,192
+Let's say the file says one.
 
 60
-00:02:55,019 --> 00:02:56,896
-And the computer never asked.
+00:02:29,542 --> 00:02:32,482
+The Colorado software means one pound of force,
 
 61
-00:02:58,746 --> 00:03:01,695
-Now you might think, surely somebody noticed.
+00:02:32,502 --> 00:02:33,753
+for one second.
 
 62
-00:03:01,945 --> 00:03:04,504
-Somebody did. That's the painful part.
+00:02:33,903 --> 00:02:36,363
+The California team reads one newton,
 
 63
-00:03:04,754 --> 00:03:08,734
-For the first four months, the thruster files had so many problems
+00:02:36,383 --> 00:02:37,643
+for one second.
 
 64
-00:03:08,754 --> 00:03:11,614
-that the navigators couldn't use them at all.
+00:02:37,663 --> 00:02:40,111
+Because that's what the rules said it would be.
 
 65
-00:03:11,634 --> 00:03:14,299
-They had to find out about the puffs by email.
+00:02:40,361 --> 00:02:42,501
+Same number. Different thing.
 
 66
-00:03:14,499 --> 00:03:16,639
-In April, the files were fixed.
+00:02:42,521 --> 00:02:45,615
+One pound of force is about four and a half newtons.
 
 67
-00:03:16,659 --> 00:03:19,511
-And within about a week, the numbers looked strange.
+00:02:45,815 --> 00:02:49,635
+So every single puff was really more than four times stronger
 
 68
-00:03:19,711 --> 00:03:23,371
-Through the spring and summer, one way of tracking the orbiter kept
+00:02:49,655 --> 00:02:51,576
+than the navigators believed.
 
 69
-00:03:23,391 --> 00:03:27,161
-saying the same thing. You're closer to Mars than you think.
+00:02:51,826 --> 00:02:53,086
+The number was right.
 
 70
-00:03:27,411 --> 00:03:28,831
-People talked about it.
+00:02:53,106 --> 00:02:54,366
+The unit was wrong.
 
 71
-00:03:28,851 --> 00:03:30,751
-They sent emails about it.
+00:02:54,386 --> 00:02:56,263
+And the computer never asked.
 
 72
-00:03:30,771 --> 00:03:34,831
-But it never went into the official system for reporting problems.
+00:02:58,113 --> 00:03:01,062
+Now you might think, surely somebody noticed.
 
 73
-00:03:34,851 --> 00:03:38,047
-The one that forces somebody to stop and deal with it.
+00:03:01,312 --> 00:03:03,871
+Somebody did. That's the painful part.
 
 74
-00:03:38,297 --> 00:03:40,197
-Everybody had a small worry.
+00:03:04,121 --> 00:03:07,621
+For the first four months, the thruster files had so many
 
 75
-00:03:40,217 --> 00:03:41,820
-Nobody had a loud one.
+00:03:07,641 --> 00:03:10,981
+problems that the navigators couldn't use them at all.
 
 76
-00:03:43,670 --> 00:03:47,318
-The final week. The orbiter should be on its way to two hundred
+00:03:11,001 --> 00:03:13,666
+They had to find out about the puffs by email.
 
 77
-00:03:47,338 --> 00:03:49,155
-and twenty-six kilometers.
+00:03:13,866 --> 00:03:16,006
+In April, the files were fixed.
 
 78
-00:03:49,305 --> 00:03:52,885
-New estimates come in. More like a hundred and seventy.
+00:03:16,026 --> 00:03:18,878
+And within about a week, the numbers looked strange.
 
 79
-00:03:52,905 --> 00:03:54,767
-Perhaps a hundred and fifty.
+00:03:19,078 --> 00:03:20,578
+Through the spring and summer,
 
 80
-00:03:54,917 --> 00:03:57,669
-Lower than planned. But still above eighty.
+00:03:20,598 --> 00:03:24,258
+one way of tracking the orbiter kept saying the same thing.
 
 81
-00:03:57,919 --> 00:04:00,459
-An hour before arrival, another update.
+00:03:24,278 --> 00:03:26,528
+You're closer to Mars than you think.
 
 82
-00:04:00,479 --> 00:04:01,827
-A hundred and ten.
+00:03:26,778 --> 00:03:28,198
+People talked about it.
 
 83
-00:04:02,177 --> 00:04:04,077
-There was one card left to play.
+00:03:28,218 --> 00:03:30,118
+They sent emails about it.
 
 84
-00:04:04,097 --> 00:04:07,997
-A fifth course correction, a last little burn to push the orbiter
+00:03:30,138 --> 00:03:33,318
+But it never went into the official system for reporting
 
 85
-00:04:08,017 --> 00:04:09,998
-higher. They talked about it.
+00:03:33,338 --> 00:03:37,414
+problems. The one that forces somebody to stop and deal with it.
 
 86
-00:04:10,148 --> 00:04:12,128
-But nobody had prepared for it.
+00:03:37,664 --> 00:03:39,564
+Everybody had a small worry.
 
 87
-00:04:12,148 --> 00:04:13,648
-Nothing had been tested.
+00:03:39,584 --> 00:03:41,187
+Nobody had a loud one.
 
 88
-00:04:13,668 --> 00:04:15,401
-And the clock had run out.
+00:03:43,037 --> 00:03:44,297
+The final week.
 
 89
-00:04:15,651 --> 00:04:19,311
-The engine fires. The orbiter slips behind Mars.
+00:03:44,317 --> 00:03:47,417
+The orbiter should be on its way to two hundred and twenty-six
 
 90
-00:04:19,331 --> 00:04:21,115
-Forty-nine seconds early.
+00:03:47,437 --> 00:03:48,522
+kilometers.
 
 91
-00:04:23,065 --> 00:04:25,205
-Six days later, somebody finds it.
+00:03:48,672 --> 00:03:50,332
+New estimates come in.
 
 92
-00:04:25,225 --> 00:04:26,700
-Pounds. Newtons.
+00:03:50,352 --> 00:03:52,252
+More like a hundred and seventy.
 
 93
-00:04:26,950 --> 00:04:30,210
-They run the numbers again, this time with the right units.
+00:03:52,272 --> 00:03:54,134
+Perhaps a hundred and fifty.
 
 94
-00:04:30,230 --> 00:04:31,863
-How high was it, really?
+00:03:54,284 --> 00:03:55,544
+Lower than planned.
 
 95
-00:04:32,273 --> 00:04:34,173
-Not two hundred and twenty-six.
+00:03:55,564 --> 00:03:57,036
+But still above eighty.
 
 96
-00:04:34,193 --> 00:04:35,750
-Not a hundred and ten.
+00:03:57,286 --> 00:03:59,826
+An hour before arrival, another update.
 
 97
-00:04:36,200 --> 00:04:37,437
-Fifty-seven.
+00:03:59,846 --> 00:04:01,194
+A hundred and ten.
 
 98
-00:04:38,287 --> 00:04:41,287
-The weather satellite had flown straight into the weather.
+00:04:01,544 --> 00:04:03,444
+There was one card left to play.
 
 99
-00:04:41,537 --> 00:04:43,677
-Maybe the air tore it apart.
+00:04:03,464 --> 00:04:06,724
+A fifth course correction, a last little burn to push the
 
 100
-00:04:43,697 --> 00:04:46,157
-Or maybe it came out the other side, broken,
+00:04:06,744 --> 00:04:08,084
+orbiter higher.
 
 101
-00:04:46,177 --> 00:04:48,877
-and it's still out there, circling the Sun.
+00:04:08,104 --> 00:04:09,365
+They talked about it.
 
 102
-00:04:48,897 --> 00:04:50,884
-Investigators couldn't tell.
+00:04:09,515 --> 00:04:11,495
+But nobody had prepared for it.
 
 103
-00:04:52,734 --> 00:04:54,714
-It's easy to laugh at this one.
+00:04:11,515 --> 00:04:13,015
+Nothing had been tested.
 
 104
-00:04:54,734 --> 00:04:57,434
-The space agency that forgot to convert.
+00:04:13,035 --> 00:04:14,768
+And the clock had run out.
 
 105
-00:04:57,584 --> 00:05:01,404
-But read the investigation, and it tells a different story.
+00:04:15,018 --> 00:04:16,438
+The engine fires.
 
 106
-00:05:01,424 --> 00:05:04,364
-It does name the units as the root cause.
+00:04:16,458 --> 00:04:18,678
+The orbiter slips behind Mars.
 
 107
-00:05:04,384 --> 00:05:07,136
-Then it lists eight more things that went wrong.
+00:04:18,698 --> 00:04:20,482
+Forty-nine seconds early.
 
 108
-00:05:07,156 --> 00:05:10,176
-Too few navigators. Not enough training.
+00:04:22,432 --> 00:04:24,572
+Six days later, somebody finds it.
 
 109
-00:05:10,196 --> 00:05:12,256
-Teams that didn't talk enough.
+00:04:24,592 --> 00:04:26,067
+Pounds. Newtons.
 
 110
-00:05:12,276 --> 00:05:16,147
-Software that nobody tested properly from one end to the other.
+00:04:26,317 --> 00:04:27,577
+They run the numbers again,
 
 111
-00:05:16,397 --> 00:05:20,537
-The mistake was tiny. What made it deadly was that it had nine months
+00:04:27,597 --> 00:04:29,577
+this time with the right units.
 
 112
-00:05:20,557 --> 00:05:24,143
-to grow, and every chance to catch it slipped past.
+00:04:29,597 --> 00:04:31,230
+How high was it, really?
 
 113
-00:05:24,393 --> 00:05:26,533
-That's how a lot of disasters work.
+00:04:31,640 --> 00:04:33,540
+Not two hundred and twenty-six.
 
 114
-00:05:26,553 --> 00:05:28,453
-It's not one big mistake.
+00:04:33,560 --> 00:04:35,117
+Not a hundred and ten.
 
 115
-00:05:28,473 --> 00:05:31,529
-It's a small one, that everybody could nearly see.
+00:04:35,567 --> 00:04:36,804
+Fifty-seven.
 
 116
-00:05:31,879 --> 00:05:34,339
-So next time something looks slightly off,
+00:04:37,654 --> 00:04:40,654
+The weather satellite had flown straight into the weather.
 
 117
-00:05:34,359 --> 00:05:37,702
-and you think, somebody else has probably checked that?
+00:04:40,904 --> 00:04:43,044
+Maybe the air tore it apart.
 
 118
-00:05:38,052 --> 00:05:39,610
-Maybe be the loud one.
+00:04:43,064 --> 00:04:44,964
+Or maybe it came out the other side,
 
 119
-00:05:40,260 --> 00:05:46,240
-Next time: in 1518, one woman started dancing in the street.
+00:04:44,984 --> 00:04:46,804
+broken, and it's still out there,
 
 120
-00:05:46,260 --> 00:05:48,960
-Soon, dozens of people couldn't stop.
+00:04:46,824 --> 00:04:48,244
+circling the Sun.
 
 121
-00:05:48,980 --> 00:05:51,727
-And almost everything you've heard about it is wrong.
+00:04:48,264 --> 00:04:50,251
+Investigators couldn't tell.
 
+122
+00:04:52,101 --> 00:04:54,081
+It's easy to laugh at this one.
+
+123
+00:04:54,101 --> 00:04:56,801
+The space agency that forgot to convert.
+
+124
+00:04:56,951 --> 00:04:58,691
+But read the investigation,
+
+125
+00:04:58,711 --> 00:05:00,771
+and it tells a different story.
+
+126
+00:05:00,791 --> 00:05:03,731
+It does name the units as the root cause.
+
+127
+00:05:03,751 --> 00:05:06,503
+Then it lists eight more things that went wrong.
+
+128
+00:05:06,523 --> 00:05:08,103
+Too few navigators.
+
+129
+00:05:08,123 --> 00:05:09,543
+Not enough training.
+
+130
+00:05:09,563 --> 00:05:11,623
+Teams that didn't talk enough.
+
+131
+00:05:11,643 --> 00:05:15,514
+Software that nobody tested properly from one end to the other.
+
+132
+00:05:15,764 --> 00:05:17,424
+The mistake was tiny.
+
+133
+00:05:17,444 --> 00:05:20,704
+What made it deadly was that it had nine months to grow,
+
+134
+00:05:20,724 --> 00:05:23,510
+and every chance to catch it slipped past.
+
+135
+00:05:23,760 --> 00:05:25,900
+That's how a lot of disasters work.
+
+136
+00:05:25,920 --> 00:05:27,820
+It's not one big mistake.
+
+137
+00:05:27,840 --> 00:05:30,896
+It's a small one, that everybody could nearly see.
+
+138
+00:05:31,246 --> 00:05:33,706
+So next time something looks slightly off,
+
+139
+00:05:33,726 --> 00:05:37,069
+and you think, somebody else has probably checked that?
+
+140
+00:05:37,419 --> 00:05:38,977
+Maybe be the loud one.
+
+141
+00:05:39,627 --> 00:05:45,607
+Next time: in 1518, one woman started dancing in the street.
+
+142
+00:05:45,627 --> 00:05:48,327
+Soon, dozens of people couldn't stop.
+
+143
+00:05:48,347 --> 00:05:51,094
+And almost everything you've heard about it is wrong.

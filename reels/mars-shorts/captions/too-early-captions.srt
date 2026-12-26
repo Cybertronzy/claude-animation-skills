@@ -1,0 +1,63 @@
+1
+00:00:00,060 --> 00:00:02,360
+This signal died forty-nine seconds too
+
+2
+00:00:02,380 --> 00:00:03,014
+early.
+
+3
+00:00:03,064 --> 00:00:06,404
+In 1999, a spacecraft slipped behind
+
+4
+00:00:06,424 --> 00:00:09,560
+Mars. Its signal was supposed to vanish.
+
+5
+00:00:09,610 --> 00:00:10,847
+Just not yet.
+
+6
+00:00:10,897 --> 00:00:12,637
+It should come back in about twenty-one
+
+7
+00:00:12,657 --> 00:00:14,309
+minutes. So they wait.
+
+8
+00:00:14,359 --> 00:00:15,539
+Twenty-one minutes.
+
+9
+00:00:15,559 --> 00:00:16,499
+Nothing. Thirty.
+
+10
+00:00:16,519 --> 00:00:17,144
+Nothing.
+
+11
+00:00:17,194 --> 00:00:19,174
+Vanishing early meant one thing.
+
+12
+00:00:19,194 --> 00:00:21,199
+It was lower than anyone thought.
+
+13
+00:00:21,249 --> 00:00:23,149
+And the lowest it could survive was
+
+14
+00:00:23,169 --> 00:00:24,924
+about eighty kilometers.
+
+15
+00:00:24,974 --> 00:00:26,330
+So how low was it?
+
+16
+00:00:26,380 --> 00:00:27,591
+Fifty-seven.
