@@ -26,7 +26,7 @@ const CHUNKS = (() => {
   return ch;
 })();
 // caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits, % and apostrophes stay)
-const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/\u2019/g, "'").replace(/\.(?!\d)/g, '').replace(/[^\p{L}\p{N}%'. ]/gu, '').replace(/\s+/g, ' ').trim().replace(/\b(ai|dna)\b/g, m => m.toUpperCase());
+const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/\u2019/g, "'").replace(/\.(?!\d)/g, '').replace(/[^\p{L}\p{N}%'. ]/gu, '').replace(/\s+/g, ' ').trim().replace(/\b(ai|dna)\b/g, m => m.toUpperCase()).replace(/\bx ray\b/g, 'X-ray');
 // Gold = any word with a digit or %, plus words a reel lists in shots.js: window.PUNCH = ['bullet', ...]
 const CAP_ACCENT = '#FFD166', CAP_MAXW = 860;
 const capHot = w => /[\d%]/.test(w) || (window.PUNCH || []).includes(w);
