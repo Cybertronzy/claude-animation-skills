@@ -84,7 +84,7 @@ const only='Full films only. Skip this for a Short.';
 const R=[
 ['','Before you post'],
 ['date','Post on',v=>({v:date(v),n:'Evening, India time. Change the plan under Links and dates.',live:1})],
-['file','Video file',v=>({v:v.file,n:v.film?'Use the newest file from the chat with Claude. It opens with "'+v.story+'" The GitHub copy is lower quality.':'Sent in the chat with Claude. Also on GitHub as '+v.git+'.',a:v.film?'':'https://github.com/Cybertronzy/gittronz/blob/main/videos/stick-figure/'+v.git})],
+['file','Video file',v=>({v:v.file,n:v.film?'Use the newest file from the chat with Claude. '+v.story+' The GitHub copy is lower quality.':'Sent in the chat with Claude. Also on GitHub as '+v.git+'.',a:v.film?'':'https://github.com/Cybertronzy/gittronz/blob/main/videos/stick-figure/'+v.git})],
 ['listen','Play once with sound',v=>({v:'Listen for wrong words, loud music and sudden cuts',n:'Claude cannot hear audio, so this check is yours.'})],
 ['','YouTube'],
 ['title','Title',v=>({v:v.title})],

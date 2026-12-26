@@ -59,5 +59,5 @@ A("7",("It's easy to laugh at this one. The space agency that forgot to convert.
 ("That's how a lot of disasters work. It's not one big mistake. It's a small one, that everybody could nearly see.",.6),
 ("So next time something looks slightly off, and you think, somebody else has probably checked that?",.6),
 ("Maybe be the loud one.",.9),
-("Next time: in 1518, one woman started dancing in the street. Soon, dozens of people couldn't stop. And almost everything you've heard about it is wrong.",7.0))
+("Next time: in 1980, a crew was drilling for oil in a quiet lake. Then their rig fell over. And a few hours later, the whole lake was gone.",7.8))
 json.dump(S,open('script.json','w'),indent=0,ensure_ascii=False); print(len(S),sum(len(s[1].split()) for s in S))
