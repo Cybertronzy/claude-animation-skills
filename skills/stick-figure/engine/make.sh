@@ -39,6 +39,8 @@ ffmpeg -v error -y -i audio/vo.wav -af "silenceremove=start_periods=1:start_thre
 
 echo "== aligning words to the voice"
 "$PY" "$ENGINE/tools/align.py" audio/vo.wav
+# optional: hold the last picture this many extra seconds after the voice ends (TAIL=2.1), and SHOT_COUNT=7 when shots are pushed in a loop
+[ -n "${TAIL:-}" ] && "$PY" -c "import json,os;d=json.load(open('audio/warp.json'));d['new_end']+=float(os.environ['TAIL']);json.dump(d,open('audio/warp.json','w'));open('web/warp.js','w').write('window.WARP='+json.dumps(d)+';')" || true
 
 echo "== music + sfx mix"
 "$PY" audio.py
@@ -46,7 +48,7 @@ echo "== music + sfx mix"
 if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
   echo "== rendering shots with $WORKERS workers"
   rm -rf seg; mkdir -p seg
-  N=$(grep -o "SHOTS\.push(" web/shots.js | wc -l)
+  N=${SHOT_COUNT:-$(grep -o "SHOTS\.push(" web/shots.js | wc -l)}
   pids=()
   for ((w = 0; w < WORKERS; w++)); do
     ids=""; for ((i = w; i < N; i += WORKERS)); do ids="${ids:+$ids,}$i"; done
