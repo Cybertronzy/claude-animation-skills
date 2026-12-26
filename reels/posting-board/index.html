@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HuhTronz posting board</title>
+<meta name="claude:search" content="A posting checklist table for the HuhTronz eel and Mars videos. Every upload step is a row and every full film or Short is a column. Each cell has a copy button and a done tick, with covers to save, film links that fill in by themselves and posting dates. Also called an upload checklist, publishing tracker or content calendar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111416);--ink:light-dark(#14181a,#eef0f0);--mute:light-dark(#566064,#a3adb0);--line:light-dark(#d5dadb,#30373a);--side:light-dark(#f1f3f3,#1a1f21);--eel:#0c5a63;--mars:#a83a1c;--go:light-dark(#ffd23f,#ffd23f);--done:light-dark(#e9f4e4,#1c2b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2b7fff;outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{padding:10px 14px;border-bottom:1px solid var(--line);flex:none}
+h1{font:700 22px/1.1 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.bar{display:flex;gap:8px;align-items:center}
+.bar label{flex:1;max-width:460px}
+select,input{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
+.bar button{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--side);padding:0 14px;font-weight:600;white-space:nowrap}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding-top:12px}
+.set[hidden]{display:none}
+.set label{font-size:14px;font-weight:600}
+.set p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#wrap{flex:1;overflow:auto;scroll-padding-left:var(--l);scroll-snap-type:x proximity;--l:112px;--c:calc(100vw - 128px)}
+@media(min-width:620px){#wrap{--l:170px;--c:300px}}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:top;text-align:left;padding:10px}
+.l{width:var(--l)}.c{width:var(--c)}
+thead th{position:sticky;top:0;z-index:2;color:#fff;font-weight:600;font-size:15px;line-height:1.25;scroll-snap-align:start}
+thead th.eel{background:var(--eel)}thead th.mars{background:var(--mars)}
+thead th:first-child{left:0;z-index:4;background:var(--side);color:var(--ink)}
+thead small{display:block;font-size:13px;font-weight:500;margin-bottom:3px}
+.pg{height:6px;border-radius:3px;background:#ffffff40;margin-top:8px}.pg i{display:block;height:100%;border-radius:3px;background:var(--go);width:0}
+tbody th{position:sticky;left:0;z-index:1;background:var(--side);font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:break-word}
+tr.g th{background:var(--ink);color:var(--bg);font:700 16px/1.2 "Inter Tight",Inter,sans-serif;border:0;z-index:1}
+tr.g td{background:var(--ink);border:0;padding:0}
+.x{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.x.cl{max-height:174px;overflow:hidden;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.more{border:0;background:none;padding:6px 0;min-height:36px;font-size:14px;font-weight:600;text-decoration:underline}
+.n{font-size:14px;color:var(--mute);margin-top:6px}
+.n a{color:inherit}
+.b{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.b button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #14181a;background:var(--go);color:#14181a;font-weight:600}
+.b button.s{background:none;color:var(--ink);border-color:var(--line)}
+.t{margin-left:auto;display:flex;align-items:center;gap:7px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+.t input{width:24px;height:24px;accent-color:#2f7d32;margin:0}
+td.d{background:var(--done)}
+.im{display:grid;gap:4px;margin-bottom:12px}.im img{width:100%;max-width:240px;border-radius:6px;display:block}.im.v img{max-width:130px}
+.ln{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed var(--line)}
+#toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#14181a;color:#fff;border:1px solid #ffffff50;padding:12px 18px;border-radius:10px;font-weight:600;max-width:calc(100vw - 32px);z-index:9;visibility:hidden}
+#toast.on{visibility:visible}
+#manual{position:fixed;inset:auto 16px 16px;z-index:10;background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:12px}#manual[hidden]{display:none}
+#manual textarea{width:100%;height:150px;font:16px/1.4 Inter,sans-serif;background:var(--bg);color:var(--ink)}
+</style></head><body>
+<div class="top"><h1>HuhTronz posting board</h1>
+<div class="bar"><label><span class="vh">Go to video</span><select id="jump"></select></label><button id="setb" aria-expanded="false" aria-controls="set">Links and dates</button></div>
+<div class="set" id="set" hidden>
+<label>Eel film link<input id="eelLink" inputmode="url" placeholder="Paste after it is live"></label>
+<label>Mars film link<input id="marsLink" inputmode="url" placeholder="Paste after it is live"></label>
+<label>Eel film goes up on<input id="start" type="date"></label>
+<label>Post a Short every<select id="gap"><option value="1">1 day</option><option value="2">2 days</option></select></label>
+<p>The links fill themselves into every description. Until you add one, the text says the film is on our channel, so nothing breaks. <span id="save"></span></p>
+</div></div>
+<div id="wrap" tabindex="0" aria-label="Posting table"><table><colgroup id="cg"></colgroup><thead id="h"></thead><tbody id="b"></tbody></table></div>
+<div id="toast" role="status"></div>
+<div id="manual" hidden><label>Hold the text and choose Copy<textarea id="mt" readonly></textarea></label><div class="b"><button id="mc">Close</button></div></div>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const V=VIDEOS, FILM={eel:V.find(v=>v.id==='eel-mystery'),mars:V.find(v=>v.id==='mars-orbiter')};
+let S={eelLink:'',marsLink:'',start:'2026-12-27',gap:'2',t:{}};
+const link=f=>/^https:\/\/\S+$/.test(S[f+'Link'].trim())?S[f+'Link'].trim():'';
+const fill=(v,s)=>s.replace('{{FILM}}',()=>link(v.fam)?'The full story: '+link(v.fam):'The full story is on our channel, HuhTronz.')
+ .replace('{{EEL}}',()=>link('eel')?'Watch the last one, the animal nobody has ever seen born: '+link('eel'):'Watch the last one, "The Animal Nobody Has Ever Seen Born", on this channel.');
+const date=v=>{const i=V.indexOf(v),g=+S.gap,m=V.indexOf(FILM.mars),off=i===0?0:i<m?1+(i-1)*g:i===m?1+(m-1)*g:1+(m-1)*g+1+(i-m-1)*g;
+ const p=S.start.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]+off);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const intro=v=>v.desc.split('\n\n').slice(0,2).join('\n\n')+'\n\nThe narration uses a computer-generated voice.\n\n'+v.hash;
+const only='Full films only. Skip this for a Short.';
+// Each row: [id, label, function returning {v: text to copy, n: note, img, ln: languages, a: link}]
+const R=[
+['','Before you post'],
+['date','Post on',v=>({v:date(v),n:'Evening, India time. Change the plan under Links and dates.',live:1})],
+['file','Video file',v=>({v:v.file,n:v.film?'Use the newest file from the chat with Claude. It opens with "'+v.story+'" The GitHub copy is lower quality.':'Sent in the chat with Claude. Also on GitHub as '+v.git+'.',a:v.film?'':'https://github.com/Cybertronzy/gittronz/blob/main/videos/stick-figure/'+v.git})],
+['listen','Play once with sound',v=>({v:'Listen for wrong words, loud music and sudden cuts',n:'Claude cannot hear audio, so this check is yours.'})],
+['','YouTube'],
+['title','Title',v=>({v:v.title})],
+['desc','Description',v=>({v:fill(v,v.desc),live:1,n:v.film?'Sources, chapters and hashtags are already inside.':'Film line, voice note and hashtags are already inside.'})],
+['hash','Hashtags',v=>({v:v.hash,n:'Already in the description. Do not add them twice.'})],
+['tags','Keywords (Tags box)',v=>({v:v.tags,n:'Under Show more, then Tags.'})],
+['cover','Thumbnail',v=>({v:v.covers.map(c=>c[0]).join('\n'),img:1,n:v.film?(v.covers.length>1?'If Studio offers Test and compare, add all three.':''):'If YouTube will not take the file, choose the very first frame. It shows the same hook.'})],
+['srt','Subtitles',v=>({v:v.tr,n:'Best: upload '+v.srt+' from the chat, as English. Or copy these words into the subtitle editor and let YouTube set the times.'})],
+['lang','Video language',v=>({v:'English'})],
+['play','Playlist',v=>({v:v.play,n:'Make it once. Put the film and its Shorts in it.'})],
+['kids','Audience',v=>({v:"No, it's not made for kids",n:'Age restriction: No.'})],
+['ai','Altered content',v=>({v:'No',n:'It is clearly a cartoon.'})],
+['promo','Paid promotion',v=>({v:'No'})],
+['cat','Category',v=>({v:'Education'})],
+['rel','Related video',v=>v.film?{v:'For Shorts only. Skip this for a film.',skip:1}:{v:FILM[v.fam].title,n:'Set this only after the film is public. It is the link viewers can tap.'}],
+['chap','Chapters',v=>v.film?{v:v.chap,n:'Already in the description. Check that they appear on the bar.'}:{v:only,skip:1}],
+['end','End screen',v=>v.film?{v:'Video box from '+v.end+' to the end',n:v.fam==='eel'?'On the wooden screen at the right. Choose Best for viewer now. Change it to the Mars film once that is live.':'On the framed screen at the right. Choose the eel film.'}:{v:only,skip:1}],
+['langs','Titles in other languages',v=>v.film?{ln:v.langs,v:v.langs.map(l=>l.join('\n')).join('\n\n'),n:'Computer translations, not checked by a native speaker.'}:{v:only,skip:1}],
+['vis','Visibility',v=>({v:'Public',n:'Or Schedule for '+date(v)+'.',live:1})],
+['pin','Pinned comment',v=>({v:v.pin,n:'Post it, then hold the comment and choose Pin.'})],
+['','Instagram'],
+['igcap','Caption',v=>v.film?{v:'New film on YouTube: '+v.title,n:'Do not upload the film here. Post the thumbnail as a Story with a link sticker.'}:{v:v.ig,n:'Hashtags are already inside.'}],
+['igcov','Cover',v=>({v:v.covers[0][0],n:v.film?'Use it as the Story picture.':'Same picture as the YouTube thumbnail row. Add from camera roll, then check the grid crop.'})],
+['igai','AI label',v=>({v:'On'})],
+['igpin','Pinned comment',v=>v.film?{v:'Not needed for a Story.',skip:1}:{v:v.pin}],
+['','Facebook'],
+['fbcap','Caption',v=>v.film?{v:v.title+'\n\n'+intro(v),n:'Optional: post the full film as a normal wide video.'}:{v:v.ig,n:'Hashtags are already inside.'}],
+['fbcov','Cover',v=>({v:v.covers[0][0],n:'Same picture as the YouTube thumbnail row.'})],
+['fbai','AI label',v=>({v:'On',n:'If Facebook shows the option.'})],
+['fbpin','Pinned comment',v=>({v:v.pin})],
+['','After it is live'],
+['live','Link check',v=>v.film?{v:'Copy the film link into Links and dates',n:'Do this before you post its first Short.'}:{v:'Open the Short and tap the film link',n:'It should open the full film.'}],
+['reply','First comments',v=>({v:'Reply to the first comments',n:'Within the first hour or two if you can.'})],
+['week','After one week',v=>({v:v.film?'Screenshot: views, average percentage viewed, retention graph':'Screenshot: views, stayed to watch, subscribers gained',n:'Send it to Claude. It decides what changes next.'})]
+];
+const rows=R.filter(r=>r[0]), key=(r,v)=>v.id+'.'+r[0], total=v=>rows.filter(r=>!r[2](v).skip).length;
+let dl=null,db=null,ready=false,pend={},busy=false,again=false,tt;
+const say=m=>{const t=$('toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',2200)};
+const copy=async s=>{try{await navigator.clipboard.writeText(s);say('Copied')}catch(e){$('mt').value=s;$('manual').hidden=false;$('mt').focus();$('mt').select()}};
+$('mc').onclick=()=>$('manual').hidden=true;
+const saveImg=async n=>{try{const r=await fetch('covers/'+n);if(!r.ok)throw 0;const b=await r.blob();await dl.save({filename:n,data:b});say('Saved '+n)}catch(e){if(e&&e.code!=='declined')say('Could not save here. Use the file from the chat.')}};
+const btn=(x,f,c)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+const cells={},live=[];
+function cell(r,v){
+ const o=r[2](v),td=el('td'),k=key(r,v);
+ if(o.img)for(const [f,l] of v.covers){const d=el('div','im'+(v.film?'':' v')),i=el('img');i.src='covers/s-'+f;i.loading='lazy';i.alt=v.title+' cover';d.append(i);if(l)d.append(el('div','n',l));const s=btn('Save image',()=>saveImg(f),'s sv');const b=el('div','b');b.append(s);d.append(b);td.append(d)}
+ if(o.ln)for(const l of o.ln){const d=el('div','ln');d.append(el('strong','',l[0]),el('div','x',l[1]+'\n\n'+l[2]));const b=el('div','b');b.append(btn('Copy title',()=>copy(l[1]),'s'),btn('Copy description',()=>copy(l[2]),'s'));d.append(b);td.append(d)}
+ else{const x=el('div','x'+(o.skip?' n':''),o.v);td.append(x);
+  if(o.v.length>330){x.classList.add('cl');const m=btn('Show all',()=>{const c=x.classList.toggle('cl');m.textContent=c?'Show all':'Show less'},'more');td.append(m)}
+  if(o.live)live.push(()=>{const q=r[2](v);x.textContent=q.v;if(n)n.textContent=q.n})}
+ const n=o.n?el('div','n',o.n):null;if(n)td.append(n);
+ if(o.a){const a=el('a','','Open on GitHub');a.href=o.a;a.target='_blank';a.rel='noopener';const d=el('div','n');d.append(a);td.append(d)}
+ const b=el('div','b');b.append(btn(o.ln?'Copy all':'Copy',()=>copy(r[2](v).v)));
+ if(!o.skip){const l=el('label','t'),c=el('input');c.type='checkbox';c.id='c-'+k.replace('.','-');c.setAttribute('aria-label','Done: '+r[1]+', '+v.title);c.onchange=()=>put({['t.'+k]:c.checked});l.append(c,'Done');b.append(l);cells[k]={c,td}}
+ td.append(b);return td}
+const nm=v=>v.name||v.title, kind=(v)=>{const f=V.filter(w=>w.fam===v.fam&&!w.film);return (v.fam==='eel'?'Eel ':'Mars ')+(v.film?'full film':'Short '+(f.indexOf(v)+1)+' of '+f.length)};
+$('cg').append(el('col','l'),...V.map(()=>el('col','c')));
+const hr=el('tr'),c0=el('th','','Step');c0.scope='col';hr.append(c0);
+const pg=V.map((v,i)=>{const t=el('th',v.fam);t.scope='col';t.id='v-'+v.id;const s=el('small'),p=el('div','pg'),f=el('i');p.append(f);t.append(s,nm(v),p);hr.append(t);const o=el('option','',(i+1)+'. '+kind(v)+': '+nm(v));o.value=v.id;$('jump').append(o);return{v,s,f}});
+$('h').append(hr);
+for(const r of R){const tr=el('tr',r[0]?'':'g'),th=el('th','',r[1]);tr.append(th);if(r[0]){th.scope='row';for(const v of V)tr.append(cell(r,v))}else{const d=el('td');d.colSpan=V.length;tr.append(d)}$('b').append(tr)}
+$('jump').onchange=()=>{const t=$('v-'+$('jump').value);$('wrap').scrollTo({left:t.offsetLeft-c0.offsetWidth})};
+let st;$('wrap').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const w=$('wrap'),x=w.scrollLeft+c0.offsetWidth;let b=V[0],d=1e9;for(const v of V){const q=Math.abs($('v-'+v.id).offsetLeft-x);if(q<d){d=q;b=v}}if(document.activeElement!==$('jump'))$('jump').value=b.id},120)},{passive:true});
+$('setb').onclick=()=>{const h=$('set').hidden=!$('set').hidden;$('setb').setAttribute('aria-expanded',!h)};
+const F=['eelLink','marsLink','start','gap'];
+function show(){for(const f of F)if(document.activeElement!==$(f))$(f).value=S[f];for(const k in cells){const on=!!S.t[k];cells[k].c.checked=on;cells[k].td.className=on?'d':''}
+ for(const p of pg){const n=rows.filter(r=>S.t[key(r,p.v)]).length,t=total(p.v);p.s.textContent=kind(p.v)+' · '+n+' of '+t+' done';p.f.style.width=100*n/t+'%'}for(const f of live)f()}
+const apply=(s,p)=>{const o={...s,t:{...s.t}};for(const k in p)if(k.startsWith('t.')){if(p[k])o.t[k.slice(2)]=true;else delete o.t[k.slice(2)]}else o[k]=p[k];return o};
+const local=()=>{try{localStorage.setItem('board',JSON.stringify(S))}catch(e){}};
+function put(p){Object.assign(pend,p);S=apply(S,p);show();local();push()}
+async function push(){if(!db||!ready)return;if(busy){again=true;return}busy=true;const sent={...pend};
+ try{await db.doc('board/main').set(S);for(const k in sent)if(pend[k]===sent[k])delete pend[k];$('save').textContent='Saved to your account.'}catch(e){$('save').textContent='Not saved online. Kept on this phone for now.'}
+ busy=false;if(again){again=false;push()}}
+for(const f of F)$(f).addEventListener('change',()=>{const x=$(f).value.trim();if(f.endsWith('Link')&&x&&!/^https:\/\/\S+$/.test(x)){say('Paste the full link, starting with https://');return}if(f==='start'&&!x){show();return}put({[f]:x})});
+try{const l=JSON.parse(localStorage.getItem('board'));if(l&&l.t)S={...S,...l}}catch(e){}
+show();
+(async()=>{const c=window.claude;if(!c)return;
+ c.use('downloads').then(d=>{dl=d;if(!d)document.querySelectorAll('.sv').forEach(b=>b.remove())});
+ db=await c.use('db');if(!db){$('save').textContent='Ticks are kept on this device only.';return}
+ db.doc('board/main').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache)return;
+  if(s.exists){const d=s.data();S=apply({eelLink:'',marsLink:'',start:'2026-12-27',gap:'2',...d,t:{...(d.t||{})}},pend);show();local()}
+  const first=!ready;ready=true;if(first&&(Object.keys(pend).length||(!s.exists&&Object.keys(S.t).length)))push()},()=>{$('save').textContent='Not saved online. Kept on this phone for now.'})})();
+}
+</script></body></html>
